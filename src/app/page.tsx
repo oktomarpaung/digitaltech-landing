@@ -756,6 +756,7 @@ const officialEmail = "admin@digitaltechsolusi.com";
 const cbtDemoUrl = "https://cbt.digitaltechsolusi.com";
 const osceDemoUrl = "https://osce.digitaltechsolusi.com";
 const tutorDemoUrl = "https://tutor.digitaltechsolusi.com";
+const campusCoreLoginUrl = "https://campuscore.digitaltechsolusi.com/";
 const productDemoUrls: Record<Product["id"], string> = {
   cbt: cbtDemoUrl,
   osce: osceDemoUrl,
@@ -1494,7 +1495,7 @@ export default function Home() {
           </div>
 
           <div className="hidden items-center gap-3 lg:flex">
-            <a href="#" className="rounded-lg px-5 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-100">
+            <a href={campusCoreLoginUrl} className="rounded-lg px-5 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-100">
               Login
             </a>
             <a href="#demo" className="rounded-lg bg-[#0F172A] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-slate-300/70 transition hover:bg-cyan-600">
@@ -1535,7 +1536,7 @@ export default function Home() {
             transition={{ duration: 0.2, ease: "easeOut" }}
             className="relative z-[80] mx-5 mb-4 rounded-xl border border-slate-200 bg-white p-3 shadow-xl shadow-slate-200/80 lg:hidden"
           >
-            {[...navItems, { label: "Login", href: "#" }, { label: "Coba Demo", href: "#demo" }].map((item) => (
+            {[...navItems, { label: "Login", href: campusCoreLoginUrl }, { label: "Coba Demo", href: "#demo" }].map((item) => (
               <a
                 key={`${item.label}-${item.href}`}
                 href={item.href}
