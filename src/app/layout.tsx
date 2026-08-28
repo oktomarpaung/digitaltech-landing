@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://digitaltechsolusi.com"),
-  title: "DigitalTech Solusi Nusantara | Platform Asesmen Digital",
+  title: "DigitalTech Solusi Nusantara | Campus Core & Digital Assessment",
   description:
-    "Platform asesmen digital terintegrasi untuk CBT Assess, OSCE Assess, dan Tutor Assess bagi institusi pendidikan dan kesehatan.",
+    "DigitalTech Solusi Nusantara mengembangkan Campus Core dan Assess Suite untuk membantu perguruan tinggi mengintegrasikan proses akademik, pembelajaran, assessment, administrasi, dan layanan kampus.",
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     canonical: "https://digitaltechsolusi.com",
   },
   openGraph: {
-    title: "DigitalTech Solusi Nusantara | Platform Asesmen Digital",
+    title: "DigitalTech Solusi Nusantara | Campus Core & Digital Assessment",
     description:
-      "Platform asesmen digital terintegrasi untuk CBT Assess, OSCE Assess, dan Tutor Assess bagi institusi pendidikan dan kesehatan.",
+      "DigitalTech Solusi Nusantara mengembangkan Campus Core dan Assess Suite untuk membantu perguruan tinggi mengintegrasikan proses akademik, pembelajaran, assessment, administrasi, dan layanan kampus.",
     url: "https://digitaltechsolusi.com",
     siteName: "DigitalTech Solusi Nusantara",
     type: "website",
@@ -37,15 +37,15 @@ export const metadata: Metadata = {
         url: "https://digitaltechsolusi.com/og-digitaltech.png",
         width: 1200,
         height: 630,
-        alt: "DigitalTech Solusi Nusantara Platform Asesmen Digital",
+        alt: "DigitalTech Solusi Nusantara Campus Core dan Digital Assessment",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "DigitalTech Solusi Nusantara | Platform Asesmen Digital",
+    title: "DigitalTech Solusi Nusantara | Campus Core & Digital Assessment",
     description:
-      "Platform asesmen digital terintegrasi untuk CBT Assess, OSCE Assess, dan Tutor Assess bagi institusi pendidikan dan kesehatan.",
+      "DigitalTech Solusi Nusantara mengembangkan Campus Core dan Assess Suite untuk membantu perguruan tinggi mengintegrasikan proses akademik, pembelajaran, assessment, administrasi, dan layanan kampus.",
     images: ["https://digitaltechsolusi.com/og-digitaltech.png"],
   },
 };
@@ -57,7 +57,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="id"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
