@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { campusCoreScenarioModules, campusCoreScenarioNotice } from "@/lib/campus-core-marketing-preview";
+import { campusCoreScenarioModules } from "@/lib/campus-core-marketing-preview";
 import {
   ArrowRight,
   BadgeCheck,
@@ -104,9 +104,6 @@ export default function CampusCorePage() {
               <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
                 Campus Core adalah integrated university platform untuk pengelolaan penjaminan mutu, akademik,
                 administrasi, dan asesmen perguruan tinggi. Mulai dari empat modul inti dan kembangkan secara bertahap sesuai kebutuhan institusi.
-              </p>
-              <p className="mt-4 max-w-2xl rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900">
-                {campusCoreScenarioNotice}
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
