@@ -14,6 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://digitaltechsolusi.com"),
+  // Scenario-only preview; never index hypothetical release positioning.
+  robots: { index: false, follow: false },
   title: "DigitalTech Solusi Nusantara | Campus Core & Digital Assessment",
   description:
     "DigitalTech Solusi Nusantara mengembangkan Campus Core dan Assess Suite untuk membantu perguruan tinggi mengintegrasikan proses akademik, pembelajaran, assessment, administrasi, dan layanan kampus.",

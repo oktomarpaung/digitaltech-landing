@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
 import { BrandLogo, WhatsAppIcon } from "@/components/brand";
+import { campusCoreScenarioModules, campusCoreScenarioNotice, readyCampusModules, roadmapCampusModules } from "@/lib/campus-core-marketing-preview";
 import {
   ArrowRight,
   BarChart3,
@@ -94,16 +95,16 @@ const mobileQuickNavItems: NavItem[] = [
   { label: "Insights", href: "/suara-kampus" },
 ];
 
-const productLines = [
-  "SIAKAD",
-  "LMS",
-  "Assessment",
-  "E-Office",
-  "Finance",
-  "Quality",
-  "PMB",
-  "Student & Lecturer Platform",
-];
+const campusModuleIcons = {
+  quality: ShieldCheck,
+  siakad: GraduationCap,
+  office: PackageCheck,
+  assess: ClipboardCheck,
+  lms: BookOpenCheck,
+  finance: BarChart3,
+  admission: UsersRound,
+  student: MonitorSmartphone,
+};
 
 const ecosystems: EcosystemCard[] = [
   {
@@ -111,18 +112,9 @@ const ecosystems: EcosystemCard[] = [
     name: "Campus Core",
     subheading: "Integrated University Platform",
     description:
-      "Satu sumber data untuk menghubungkan proses akademik dan operasional perguruan tinggi.",
-    modules: [
-      "Campus SIAKAD",
-      "Campus LMS",
-      "Campus Assess",
-      "Campus Office",
-      "Campus Finance",
-      "Campus Quality",
-      "Campus Admission",
-      "Student & Lecturer Platform",
-    ],
-    badge: "PENGEMBANGAN & VALIDASI",
+      "Empat modul inti untuk memulai digitalisasi institusi: penjaminan mutu, akademik, administrasi, dan asesmen. Modul lainnya dikembangkan secara bertahap.",
+    modules: campusCoreScenarioModules.map((module) => module.name),
+    badge: "4 MODUL SIAP IMPLEMENTASI",
     cta: "Jelajahi Campus Core",
     href: "/campus-core",
     icon: GraduationCap,
@@ -318,12 +310,17 @@ const companyHighlights = [
   ["Legal entity", "PT DigitalTech Solusi Nusantara"],
   ["Fokus", "Education Technology Company"],
   ["Ekosistem", "Campus Core dan DigitalTech Assess Suite"],
-  ["Status Campus Core", "Dalam pengembangan & validasi"],
+  ["Status Campus Core", "4 modul siap implementasi (skenario preview)"],
   ["Assess Suite", "Available Now"],
   ["Kontak resmi", `WhatsApp: 0813-9788-650 | Email: ${officialEmail}`],
 ];
 
 const interestOptions = [
+  "Campus Core — Demo 4 Modul",
+  "Campus Quality / SPMI",
+  "Campus SIAKAD",
+  "Campus Office / E-Office",
+  "Campus Assess / Assessment",
   "Campus Core Early Access",
   "DigitalTech Assess Suite",
   "CBT Assess",
@@ -391,16 +388,21 @@ function HeroMockup() {
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">Campus Core</p>
             <h3 className="mt-3 text-2xl font-black leading-tight">Integrated University Platform</h3>
             <p className="mt-4 text-sm leading-6 text-slate-300">
-              Modul dikembangkan dan divalidasi secara bertahap untuk menghubungkan data akademik dan layanan kampus.
+              Mulai implementasi dari empat modul inti, sesuai kebutuhan institusi.
             </p>
             <div className="mt-5 grid gap-2">
-              {["SIAKAD", "LMS", "E-Office", "Quality"].map((item) => (
-                <div key={item} className="flex items-center justify-between rounded-2xl bg-white/10 px-4 py-3 text-sm font-bold">
-                  <span>{item}</span>
-                  <span className="h-2 w-16 rounded-full bg-cyan-300/80" />
-                </div>
-              ))}
+              {readyCampusModules.map((module) => {
+                const Icon = campusModuleIcons[module.key];
+                return (
+                  <div key={module.key} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/10 px-3 py-3">
+                    <Icon className="h-5 w-5 flex-none text-cyan-300" aria-hidden="true" />
+                    <span className="min-w-0 flex-1 text-sm font-semibold">{module.label}</span>
+                    <Check className="h-4 w-4 flex-none text-emerald-300" aria-label="Siap implementasi dalam skenario" />
+                  </div>
+                );
+              })}
             </div>
+            <p className="mt-3 text-xs leading-5 text-emerald-300">4 modul siap implementasi · skenario preview</p>
           </div>
 
           <div className="grid gap-4">
@@ -424,7 +426,7 @@ function HeroMockup() {
             <div className="rounded-3xl border border-slate-200 bg-white p-5">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs font-black uppercase tracking-wide text-slate-500">Simulasi Integrasi</p>
+                  <p className="text-xs font-black uppercase tracking-wide text-slate-500">Visi Integrasi Ekosistem</p>
                   <p className="mt-1 text-lg font-black text-slate-950">Satu data, banyak proses</p>
                 </div>
                 <TabletSmartphone className="h-10 w-10 text-cyan-600" />
@@ -432,7 +434,7 @@ function HeroMockup() {
               <div className="mt-5 grid gap-2">
                 {["PMB ke Student Master", "LMS ke Assessment", "Nilai ke KHS", "Layanan ke E-Office"].map((item) => (
                   <div key={item} className="flex items-center gap-3 rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold text-slate-700">
-                    <Check className="h-4 w-4 text-cyan-600" />
+                    <ArrowRight className="h-4 w-4 text-cyan-600" aria-hidden="true" />
                     {item}
                   </div>
                 ))}
@@ -468,7 +470,7 @@ export default function Home() {
     role: "",
     whatsapp: "",
     email: "",
-    interest: "Campus Core Early Access",
+    interest: "Campus Core — Demo 4 Modul",
   });
   const [formError, setFormError] = useState("");
 
@@ -498,7 +500,7 @@ export default function Home() {
       `Minat: ${demoForm.interest}`,
       "",
       "Kebutuhan:",
-      "Saya ingin mengetahui ekosistem DigitalTech, Campus Core Early Access, Assess Suite, atau Suara Kampus Digital 2026.",
+      "Saya ingin mendapatkan informasi dan demo produk atau modul yang saya pilih.",
       "",
       "Mohon informasi jadwal diskusi yang tersedia. Terima kasih.",
     ].join("\n");
@@ -599,7 +601,7 @@ export default function Home() {
           <motion.div initial="hidden" animate="visible" transition={{ duration: 0.65, ease: "easeOut" }} variants={fadeUp}>
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-cyan-200 bg-white px-4 py-2 text-xs font-black uppercase tracking-wide text-cyan-700 shadow-sm">
               <Sparkles className="h-4 w-4" />
-              Campus Core — Pengembangan & Validasi
+              Campus Core — 4 Modul Siap Implementasi
             </div>
 
             <p className="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-slate-500">PT DigitalTech Solusi Nusantara</p>
@@ -611,17 +613,20 @@ export default function Home() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-              DigitalTech menghadirkan Assess Suite untuk asesmen akademik dan mengembangkan Campus Core untuk menyatukan
-              proses akademik, pembelajaran, administrasi, dan layanan mahasiswa.
+              DigitalTech membantu perguruan tinggi menata penjaminan mutu, akademik, administrasi, dan asesmen dalam satu ekosistem Campus Core, dilengkapi DigitalTech Assess Suite.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
-              {productLines.map((line) => (
-                <span key={line} className="rounded-full border border-slate-200 bg-white/85 px-3 py-1.5 text-xs font-bold text-slate-700 shadow-sm">
-                  {line}
+              {readyCampusModules.map((module) => (
+                <span key={module.key} className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800">
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  {module.label}
                 </span>
               ))}
             </div>
+            <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900">
+              {campusCoreScenarioNotice}
+            </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
@@ -649,7 +654,7 @@ export default function Home() {
           <SectionHeader
             eyebrow="Produk DigitalTech"
             title="Dua Ekosistem. Satu Visi DigitalTech."
-            description="DigitalTech mengembangkan platform pendidikan yang menyatukan proses kampus, sekaligus mempertahankan kekuatan asesmen digital yang sudah tersedia."
+            description="Pilih Campus Core untuk pengelolaan kampus atau Assess Suite untuk kebutuhan asesmen digital tanpa harus mengadopsi seluruh ekosistem sekaligus."
           />
 
           <div className="grid gap-6 lg:grid-cols-2">
@@ -678,14 +683,41 @@ export default function Home() {
                   <h2 className="mt-7 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">{ecosystem.name}</h2>
                   <p className="mt-2 text-sm font-black uppercase tracking-[0.16em] text-slate-500">{ecosystem.subheading}</p>
                   <p className="mt-5 text-lg leading-8 text-slate-600">{ecosystem.description}</p>
-                  <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                    {ecosystem.modules.map((module) => (
-                      <div key={module} className="flex items-center gap-3 rounded-2xl border border-white bg-white/85 px-4 py-3 text-sm font-black text-slate-700 shadow-sm">
-                        <Check className="h-4 w-4 flex-none text-cyan-600" />
-                        {module}
+                  {ecosystem.id === "campus-core" ? (
+                    <div className="mt-7">
+                      <p className="text-xs font-bold uppercase tracking-wide text-emerald-700">Siap implementasi · skenario preview</p>
+                      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                        {readyCampusModules.map((module) => {
+                          const ModuleIcon = campusModuleIcons[module.key];
+                          return (
+                            <div key={module.key} className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
+                              <div className="flex items-center justify-between gap-2">
+                                <ModuleIcon className="h-5 w-5 text-cyan-700" aria-hidden="true" />
+                                <Check className="h-4 w-4 text-emerald-600" aria-label="Siap implementasi dalam skenario" />
+                              </div>
+                              <p className="mt-2 font-bold text-slate-950">{module.label}</p>
+                              <p className="mt-1 text-xs leading-5 text-slate-600">{module.detail}</p>
+                            </div>
+                          );
+                        })}
                       </div>
-                    ))}
-                  </div>
+                      <p className="mt-5 text-xs font-bold uppercase tracking-wide text-slate-500">Roadmap pengembangan</p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {roadmapCampusModules.map((module) => (
+                          <span key={module.key} className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600">{module.label}</span>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                      {ecosystem.modules.map((module) => (
+                        <div key={module} className="flex items-center gap-3 rounded-2xl border border-white bg-white/85 px-4 py-3 text-sm font-black text-slate-700 shadow-sm">
+                          <Check className="h-4 w-4 flex-none text-cyan-600" />
+                          {module}
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <a
                       href={ecosystem.href}
@@ -694,14 +726,12 @@ export default function Home() {
                       {ecosystem.cta}
                       <ArrowRight className="h-4 w-4" />
                     </a>
-                    {ecosystem.id === "assess-suite" ? (
-                      <a
-                        href="#demo"
-                        className="inline-flex h-12 items-center justify-center rounded-2xl border border-cyan-200 bg-white px-5 text-sm font-black text-slate-950 shadow-sm transition hover:-translate-y-0.5 hover:bg-cyan-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100"
-                      >
-                        Lihat Demo
-                      </a>
-                    ) : null}
+                    <a
+                      href="#demo"
+                      className="inline-flex h-12 items-center justify-center rounded-2xl border border-cyan-200 bg-white px-5 text-sm font-black text-slate-950 shadow-sm transition hover:-translate-y-0.5 hover:bg-cyan-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100"
+                    >
+                      Jadwalkan Demo
+                    </a>
                   </div>
                 </motion.article>
               );
@@ -756,7 +786,7 @@ export default function Home() {
           <SectionHeader
             eyebrow="Integrated Journey"
             title="Dari Satu Data ke Seluruh Perjalanan Akademik"
-            description="Data tidak seharusnya dibuat ulang hanya karena proses berpindah modul."
+            description="Gambaran alur ekosistem, termasuk modul roadmap. Data tidak seharusnya dibuat ulang hanya karena proses berpindah modul."
           />
 
           <div className="space-y-8 rounded-[2rem] border border-slate-200 bg-gradient-to-br from-white via-cyan-50/40 to-slate-50 p-5 shadow-xl shadow-slate-200/70 sm:p-8">
@@ -789,8 +819,7 @@ export default function Home() {
               Kami Tidak Ingin Membangun Campus Core Berdasarkan Asumsi
             </h2>
             <p className="mt-5 text-lg leading-8 text-slate-300">
-              Dalam pengembangan Campus Core, kami ingin mendengar langsung pengalaman orang-orang yang menjalankan
-              perguruan tinggi setiap hari.
+              Pengalaman orang-orang yang menjalankan perguruan tinggi setiap hari membantu kami menyempurnakan modul Campus Core dan menentukan prioritas pengembangan berikutnya.
             </p>
             <div className="mt-6 rounded-3xl border border-cyan-300/30 bg-white/10 p-5 backdrop-blur">
               <p className="font-black text-cyan-100">
@@ -994,8 +1023,8 @@ export default function Home() {
               administrasi, dan evaluasi secara lebih terhubung.
             </p>
             <p className="mt-4 leading-8 text-slate-600">
-              Campus Core sedang dikembangkan dan divalidasi secara bertahap sebagai integrated university platform,
-              sementara DigitalTech Assess Suite telah tersedia untuk kebutuhan CBT, OSCE, dan penilaian tutorial/PBL.
+              Dalam skenario ini, Campus Core memulai implementasi dengan SPMI, SIAKAD, E-Office, dan Assessment.
+              DigitalTech Assess Suite tetap tersedia untuk kebutuhan CBT, OSCE, dan penilaian tutorial/PBL.
             </p>
           </motion.div>
 
@@ -1038,8 +1067,7 @@ export default function Home() {
                 Diskusikan Solusi Digital untuk Kampus Anda
               </h2>
               <p className="mt-4 max-w-3xl leading-8 text-slate-600">
-                Ceritakan kebutuhan institusi Anda untuk menjadwalkan demo Assess Suite atau berdiskusi mengenai Campus Core
-                bersama tim DigitalTech.
+                Pilih modul Campus Core atau produk Assess Suite yang ingin Anda lihat. Tim DigitalTech akan membahas kebutuhan institusi dan pilihan implementasi yang relevan.
               </p>
 
               <div className="mt-7 grid gap-3">
