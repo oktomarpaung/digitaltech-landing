@@ -30,12 +30,12 @@ import {
 export const metadata: Metadata = {
   title: "Campus Core | Integrated University Platform | DigitalTech",
   description:
-    "Preview konsep Campus Core: platform perguruan tinggi dengan empat modul inti — E-Office, SPMI, SIAKAD, dan Assessment.",
+    "Campus Core — platform pengelolaan perguruan tinggi untuk E-Office, SPMI, SIAKAD, dan Assessment.",
   alternates: { canonical: "https://digitaltechsolusi.com/campus-core" },
   openGraph: {
     title: "Campus Core | Integrated University Platform",
     description:
-      "Preview skenario empat modul inti Campus Core untuk pengelolaan mutu, akademik, administrasi, dan asesmen.",
+      "Platform pengelolaan perguruan tinggi untuk administrasi digital, penjaminan mutu, akademik, dan asesmen.",
     url: "https://digitaltechsolusi.com/campus-core",
     siteName: "DigitalTech Solusi Nusantara",
     type: "website",
@@ -66,22 +66,22 @@ const problems = [
 ] as const;
 
 const principles = [
-  { title: "Single Source of Truth", copy: "Data master dirancang digunakan bersama lintas modul tanpa membuat sumber yang saling bertentangan.", icon: Network },
-  { title: "Single Sign-On", copy: "Arah pengembangan akses terpadu agar pengguna tidak perlu mengelola banyak akun untuk layanan kampus.", icon: LockKeyhole },
-  { title: "Role-Based Access", copy: "Hak akses dirancang mengikuti peran dan tanggung jawab pengguna di institusi.", icon: UserRoundCheck },
-  { title: "Tenant Isolation", copy: "Arsitektur dirancang untuk mengisolasi data setiap institusi dalam lingkungan layanannya.", icon: ShieldCheck },
-  { title: "Auditability", copy: "Aktivitas penting dirancang dapat ditelusuri untuk mendukung kontrol dan akuntabilitas proses.", icon: ClipboardCheck },
+  { title: "Single Source of Truth", copy: "Prinsip data master yang konsisten untuk kebutuhan lintas modul.", icon: Network },
+  { title: "Data Governance", copy: "Tata kelola data dan akses sebagai fondasi operasional institusi.", icon: LockKeyhole },
+  { title: "Role-Based Access", copy: "Pengelolaan hak akses mengikuti peran dan tanggung jawab pengguna di institusi.", icon: UserRoundCheck },
+  { title: "Tenant Isolation", copy: "Pemisahan lingkungan data antar institusi sebagai prinsip tata kelola platform.", icon: ShieldCheck },
+  { title: "Auditability", copy: "Penelusuran aktivitas sebagai dasar kontrol dan akuntabilitas proses.", icon: ClipboardCheck },
 ] as const;
 
 const personas = [
-  ["Mahasiswa", "Akses akademik, pembelajaran, assessment, dan pengajuan layanan melalui pengalaman yang lebih terpadu."],
-  ["Dosen", "Kelola kelas, materi, penilaian, dan aktivitas akademik tanpa perpindahan data yang berulang."],
+  ["Mahasiswa", "Layanan akademik, asesmen, dan riwayat studi dalam konteks data institusi."],
+  ["Dosen", "Kelola kelas, penilaian, dan aktivitas akademik sesuai tanggung jawab."],
   ["Admin & Operator", "Workflow operasional yang lebih terstruktur dengan data master yang konsisten."],
   ["Pimpinan", "Akses informasi lintas proses untuk membantu pemantauan dan pengambilan keputusan."],
 ] as const;
 
-const academicJourney = ["PMB", "Student Master", "KRS", "Kelas Perkuliahan", "LMS", "Assessment", "Nilai", "KHS & Transkrip"];
-const serviceJourney = ["Student Platform", "Pengajuan Layanan", "Campus Office", "Verifikasi & Approval", "Dokumen Resmi"];
+const academicJourney = ["Data Akademik", "KRS", "Kelas Perkuliahan", "Assessment", "Nilai", "KHS & Transkrip"];
+const serviceJourney = ["Pengajuan & Surat", "E-Office", "Disposisi", "Verifikasi & Approval", "Arsip Digital"];
 
 export default function CampusCorePage() {
   return (
@@ -146,33 +146,20 @@ export default function CampusCorePage() {
               </article>
             ))}
           </div>
-          <div className="mx-auto mt-14 max-w-6xl">
-            <h3 className="text-xl font-semibold text-white">Roadmap pengembangan berikutnya</h3>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {roadmapModules.map(({ key, label, name, detail, icon: Icon }) => (
-                <article key={key} className="rounded-2xl border border-slate-700/70 bg-[#0c192a] p-5">
-                  <Icon className="h-5 w-5 text-slate-400" aria-hidden="true" />
-                  <h4 className="mt-4 font-semibold text-slate-100">{label}</h4>
-                  {name !== label && <p className="mt-1 text-xs font-medium text-slate-400">{name}</p>}
-                  <p className="mt-2 text-sm leading-6 text-slate-300">{detail}</p>
-                  <p className="mt-4 text-xs font-semibold text-slate-400">Roadmap</p>
-                </article>
-              ))}
-            </div>
-          </div>
+
         </section>
 
         <section className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <ProductSectionHeading
             eyebrow="Value Proposition"
             title="Menghubungkan Data, Workflow, dan Pengalaman Pengguna"
-            description="Campus Core dikembangkan sebagai fondasi bersama agar perpindahan proses tidak selalu berarti membuat ulang data, akun, atau konteks kerja."
+            description="Campus Core menempatkan data, proses kerja, dan pengalaman pengguna dalam satu kerangka tata kelola institusi."
           />
           <div className="mx-auto mt-10 grid max-w-6xl gap-5 md:grid-cols-3">
             {[
-              [LayoutDashboard, "Satu Ekosistem", "Modul akademik dan operasional dirancang berbagi konteks melalui domain data yang jelas."],
-              [Network, "Workflow Terhubung", "Alur antarmodul dirancang mengikuti perjalanan nyata pengguna di perguruan tinggi."],
-              [ChartNoAxesCombined, "Informasi yang Lebih Utuh", "Data lintas proses diarahkan menjadi informasi yang relevan bagi operator dan pimpinan."],
+              [LayoutDashboard, "Satu Ekosistem", "Konteks data akademik dan operasional yang konsisten untuk mendukung proses lintas modul."],
+              [Network, "Workflow Terhubung", "Alur kerja yang mengikuti kebutuhan operasional pengguna perguruan tinggi."],
+              [ChartNoAxesCombined, "Informasi yang Lebih Utuh", "Informasi lintas proses untuk mendukung pemantauan operator dan pengambilan keputusan pimpinan."],
             ].map(([Icon, title, copy]) => {
               const Component = Icon as typeof LayoutDashboard;
               return (
@@ -207,24 +194,24 @@ export default function CampusCorePage() {
           <div className="mx-auto max-w-7xl">
             <ProductSectionHeading
               eyebrow="Integrated Academic Journey"
-              title="Dari Penerimaan hingga Transkrip"
-              description="Rangkaian berikut menggambarkan visi integrasi data akademik, termasuk modul yang berada dalam roadmap."
+              title="Dari Pengelolaan Akademik hingga Transkrip"
+              description="Alur pengelolaan akademik dari data master, rencana studi, kelas, asesmen, hingga hasil studi."
               align="left"
             />
             <JourneyFlow items={academicJourney} ariaLabel="Alur perjalanan akademik Campus Core" />
 
             <div className="mt-16">
               <ProductSectionHeading
-                eyebrow="Student Service Journey"
-                title="Dari Pengajuan hingga Dokumen Resmi"
-                description="Layanan mahasiswa dirancang bergerak melalui workflow yang dapat diverifikasi tanpa kehilangan konteks data pengguna."
+                eyebrow="Document Workflow"
+                title="Dari Pengajuan hingga Arsip Digital"
+                description="Alur administrasi E-Office untuk persuratan, disposisi, persetujuan, dan pengarsipan dokumen."
                 align="left"
               />
               <JourneyFlow items={serviceJourney} ariaLabel="Alur layanan mahasiswa Campus Core" />
             </div>
 
             <p className="mt-10 rounded-2xl border border-cyan-200 bg-white p-5 text-center text-base font-semibold text-slate-900 shadow-sm">
-              Data tidak seharusnya dibuat ulang hanya karena proses berpindah modul.
+              Data konsisten, alur kerja terhubung.
             </p>
           </div>
         </section>
@@ -232,8 +219,8 @@ export default function CampusCorePage() {
         <section className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <ProductSectionHeading
             eyebrow="Platform Principles"
-            title="Dirancang untuk Sistem Institusi"
-            description="Prinsip berikut menjadi arah arsitektur dan pengembangan Campus Core."
+            title="Tata Kelola Platform Institusi"
+            description="Prinsip tata kelola data, akses, dan proses operasional Campus Core."
           />
           <div className="mx-auto mt-10 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {principles.map(({ title, copy, icon: Icon }) => (
@@ -250,7 +237,7 @@ export default function CampusCorePage() {
           <ProductSectionHeading
             eyebrow="Pengguna Campus Core"
             title="Satu Ekosistem, Beragam Tanggung Jawab"
-            description="Pengalaman dan akses dirancang mengikuti kebutuhan setiap peran di perguruan tinggi."
+            description="Solusi untuk kebutuhan akademik dan operasional berbagai peran di perguruan tinggi."
           />
           <div className="mx-auto mt-10 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {personas.map(([title, copy]) => (
@@ -263,11 +250,30 @@ export default function CampusCorePage() {
           </div>
         </section>
 
+        <section id="perluasan-modul" className="border-t border-slate-200 bg-white px-4 py-10 sm:px-6 lg:px-8">
+          <details className="mx-auto max-w-6xl rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-slate-900 marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500">
+              Roadmap & perluasan ekosistem Campus Core <span aria-hidden="true" className="text-xl text-cyan-700">+</span>
+            </summary>
+            <p className="mt-4 text-sm leading-6 text-slate-600">Rencana perluasan di luar empat modul inti: pembelajaran, keuangan, penerimaan mahasiswa, layanan mahasiswa dan dosen, serta akses terpadu (SSO). Cakupan dan ketersediaan mengikuti roadmap, bukan paket modul inti.</p>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {roadmapModules.map(({ key, label, name, detail, icon: Icon }) => (
+                <article key={key} className="rounded-xl border border-slate-200 bg-white p-4">
+                  <Icon className="h-5 w-5 text-cyan-700" aria-hidden="true" />
+                  <h3 className="mt-3 font-semibold text-slate-900">{label}</h3>
+                  {name !== label && <p className="mt-1 text-xs text-slate-500">{name}</p>}
+                  <p className="mt-2 text-xs leading-5 text-slate-600">{detail}</p>
+                </article>
+              ))}
+            </div>
+          </details>
+        </section>
+
         <section className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl bg-slate-950 px-6 py-12 text-white shadow-2xl shadow-slate-300 sm:px-10 lg:px-14">
             <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Mulai implementasi Campus Core</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Solusi Campus Core untuk Institusi</p>
                 <h2 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight sm:text-4xl">
                   Pilih Modul yang Tepat untuk Kampus Anda
                 </h2>

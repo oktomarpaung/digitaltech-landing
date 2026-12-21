@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { BrandLogo, WhatsAppIcon } from "@/components/brand";
 import { campusTiers, assessTiers, priceLabel, assessPromoPrice, ASSESS_PROMO_PERCENT } from "@/lib/pricing-preview";
-import { readyCampusModules, roadmapCampusModules } from "@/lib/campus-core-marketing-preview";
+import { readyCampusModules } from "@/lib/campus-core-marketing-preview";
 import {
   ArrowRight,
   BarChart3,
@@ -112,7 +112,7 @@ const ecosystems: EcosystemCard[] = [
     name: "Campus Core",
     subheading: "Integrated University Platform",
     description:
-      "Empat modul inti untuk memulai digitalisasi institusi: penjaminan mutu, akademik, administrasi, dan asesmen. Modul lainnya dikembangkan secara bertahap.",
+      "Platform pengelolaan perguruan tinggi dalam satu ekosistem: persuratan dan administrasi digital, penjaminan mutu, akademik, serta asesmen.",
     modules: readyCampusModules.map((module) => module.name),
     cta: "Jelajahi Campus Core",
     href: "/campus-core",
@@ -160,22 +160,20 @@ const problemCards = [
 ];
 
 const academicJourney = [
-  "PMB",
-  "Student Master",
+  "Data Akademik",
   "KRS",
   "Kelas Perkuliahan",
-  "LMS",
   "Assessment",
   "Nilai",
   "KHS & Transkrip",
 ];
 
 const serviceJourney = [
-  "Student Platform",
-  "Pengajuan Layanan",
+  "Pengajuan & Surat",
   "E-Office",
+  "Disposisi",
   "Verifikasi & Approval",
-  "Dokumen Resmi",
+  "Arsip Digital",
 ];
 
 const assessProducts: AssessProduct[] = [
@@ -229,8 +227,8 @@ const assessProducts: AssessProduct[] = [
     features: [
       "Tutorial I & II",
       "Rubrik tutor",
-      "Simpan draft",
-      "Submit final",
+      "Simpan draf",
+      "Kirim final",
       "Rekap nilai",
     ],
     screenshot: {
@@ -258,7 +256,7 @@ const platformPrinciples = [
   },
   {
     title: "Tenant Isolation",
-    description: "Data setiap institusi dirancang terisolasi dari institusi lainnya.",
+    description: "Pemisahan lingkungan data antar institusi sebagai prinsip tata kelola akses.",
     icon: ShieldCheck,
   },
   {
@@ -269,17 +267,17 @@ const platformPrinciples = [
   {
     title: "Integrated by Design",
     description:
-      "Modul dirancang berbagi data melalui domain ownership dan integration contract yang jelas.",
+      "Standarisasi data dan hubungan antarmodul untuk mendukung proses kerja yang konsisten.",
     icon: CloudCog,
   },
 ];
 
 const implementationSteps = [
-  ["01", "Discovery", "Memahami proses dan kebutuhan institusi."],
-  ["02", "Demo & Solution Mapping", "Memetakan kebutuhan terhadap produk dan workflow DigitalTech."],
-  ["03", "Pilot & UAT", "Institusi mencoba workflow pada lingkungan pengujian sebelum production."],
-  ["04", "Migration & Configuration", "Data, role, struktur organisasi, dan konfigurasi institusi disiapkan."],
-  ["05", "Production Go-Live", "Platform diaktifkan untuk operasional institusi dengan pendampingan implementasi."],
+  ["01", "Konsultasi Kebutuhan", "Pemetaan kebutuhan, struktur, dan proses operasional institusi."],
+  ["02", "Pemilihan Solusi", "Penentuan modul, cakupan layanan, dan skema langganan."],
+  ["03", "Konfigurasi & Migrasi", "Penyiapan lingkungan institusi, struktur akses, dan migrasi data sesuai cakupan."],
+  ["04", "Orientasi & Validasi", "Pelatihan pengguna dan verifikasi kesesuaian workflow institusi."],
+  ["05", "Aktivasi & Dukungan", "Aktivasi layanan institusi disertai dukungan sesuai paket."],
 ];
 
 const companyHighlights = [
@@ -292,12 +290,12 @@ const companyHighlights = [
 ];
 
 const interestOptions = [
-  "Campus Core — Demo 4 Modul",
+  "Campus Core — Konsultasi & Demo",
   "Campus Office / E-Office",
   "Campus Quality / SPMI",
   "Campus SIAKAD",
   "Campus Assess / Assessment",
-  "Campus Core — Minat Modul Roadmap",
+  "Campus Core — Konsultasi Perluasan Modul",
   "DigitalTech Assess Suite",
   "CBT Assess",
   "OSCE Assess",
@@ -382,9 +380,9 @@ function HeroMockup() {
         <div className="mt-4 rounded-xl border border-slate-700/80 bg-[#101F30] p-3.5">
           <div className="flex items-center gap-2">
             <TabletSmartphone className="h-4 w-4 flex-none text-cyan-300" aria-hidden="true" />
-            <p className="text-xs font-bold text-slate-100">Visi integrasi Campus Core</p>
+            <p className="text-xs font-bold text-slate-100">Alur kerja Campus Core</p>
           </div>
-          <p className="mt-1.5 text-[11px] leading-5 text-slate-300">PMB ke Student Master · LMS ke Assessment · Nilai ke KHS · Layanan ke E-Office</p>
+          <p className="mt-1.5 text-[11px] leading-5 text-slate-300">Persuratan → Disposisi → Arsip · KRS → Nilai → KHS</p>
         </div>
       </div>
     </motion.div>
@@ -414,7 +412,7 @@ export default function Home() {
     role: "",
     whatsapp: "",
     email: "",
-    interest: "Campus Core — Demo 4 Modul",
+    interest: "Campus Core — Konsultasi & Demo",
   });
   const [formError, setFormError] = useState("");
 
@@ -652,17 +650,7 @@ export default function Home() {
               );
             })}
           </div>
-          <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-slate-50 px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="font-bold text-slate-900">Roadmap Campus Core</p>
-              <p className="mt-1 text-xs text-slate-500">Modul pengembangan berikutnya</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {roadmapCampusModules.map((module) => (
-                <span key={module.key} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600">{module.label}</span>
-              ))}
-            </div>
-          </div>
+
         </div>
       </section>
 
@@ -677,7 +665,7 @@ export default function Home() {
               <a href="/pricing" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-300 px-5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:bg-cyan-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-200">Lihat Paket & Kalkulator Harga <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
               <a href="#demo" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-500 px-5 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-200">Jadwalkan Demo</a>
             </div>
-            <p className="mt-4 text-xs leading-5 text-slate-400">Tarif dalam skenario preview, belum merupakan penawaran resmi.</p>
+            <p className="mt-4 text-xs leading-5 text-slate-400">Tarif sesuai skala institusi; penawaran resmi mengikuti cakupan layanan.</p>
           </div>
           <div className="grid gap-3">
             <div className="rounded-2xl border border-cyan-400/40 bg-[#0b1a2d]/90 p-5">
@@ -736,8 +724,7 @@ export default function Home() {
 
           <div className="mt-8 rounded-3xl border border-cyan-100 bg-gradient-to-r from-cyan-50 via-white to-blue-50 p-6 text-center shadow-sm">
             <p className="text-lg font-bold leading-8 text-slate-800">
-              Campus Core dikembangkan untuk menghubungkan proses-proses tersebut melalui satu sumber data dan
-              integrasi lintas modul.
+              Campus Core menyatukan pengelolaan administrasi, mutu, akademik, dan asesmen melalui prinsip data yang konsisten dan workflow terstruktur.
             </p>
           </div>
         </div>
@@ -747,8 +734,8 @@ export default function Home() {
         <div className="mx-auto max-w-7xl">
           <SectionHeader
             eyebrow="Integrated Journey"
-            title="Dari Satu Data ke Seluruh Perjalanan Akademik"
-            description="Gambaran alur ekosistem, termasuk modul roadmap. Data tidak seharusnya dibuat ulang hanya karena proses berpindah modul."
+            title="Alur Akademik dan Administrasi Terhubung"
+            description="Dua alur operasional Campus Core: pengelolaan akademik serta administrasi dokumen melalui E-Office."
           />
 
           <div className="space-y-8 rounded-[2rem] border border-slate-200 bg-gradient-to-br from-white via-cyan-50/40 to-slate-50 p-5 shadow-xl shadow-slate-200/70 sm:p-8">
@@ -757,11 +744,11 @@ export default function Home() {
               <JourneyFlow items={academicJourney} />
             </div>
             <div>
-              <p className="mb-4 text-sm font-black uppercase tracking-wide text-violet-700">Alur layanan mahasiswa</p>
+              <p className="mb-4 text-sm font-black uppercase tracking-wide text-violet-700">Alur administrasi digital</p>
               <JourneyFlow items={serviceJourney} />
             </div>
             <p className="rounded-2xl bg-slate-950 px-5 py-4 text-center text-base font-black text-white">
-              Data tidak seharusnya dibuat ulang hanya karena proses berpindah modul.
+              Data konsisten, alur kerja terhubung.
             </p>
           </div>
         </div>
@@ -836,7 +823,7 @@ export default function Home() {
           <SectionHeader
             eyebrow="Platform Principles"
             title="Dibangun untuk Sistem Institusi"
-            description="Prinsip desain DigitalTech diarahkan untuk kebutuhan operasional perguruan tinggi yang membutuhkan tata kelola data, akses, dan proses yang jelas."
+            description="Prinsip tata kelola platform untuk pengelolaan data, akses pengguna, serta proses institusi yang terstruktur."
           />
 
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
@@ -869,8 +856,8 @@ export default function Home() {
         <div className="mx-auto max-w-7xl">
           <SectionHeader
             eyebrow="Implementation Journey"
-            title="Dari Demo sampai Go-Live"
-            description="Kami memulai dari pemahaman proses institusi, bukan dari asumsi produk yang dipaksakan."
+            title="Implementasi dan Dukungan Institusi"
+            description="Layanan implementasi disesuaikan dengan struktur, data, kebutuhan operasional, dan skema langganan institusi Anda."
           />
 
           <div className="grid gap-4 lg:grid-cols-5">
@@ -909,9 +896,7 @@ export default function Home() {
               PT DigitalTech Solusi Nusantara
             </h2>
             <p className="mt-5 text-lg leading-8 text-slate-600">
-              PT DigitalTech Solusi Nusantara adalah perusahaan teknologi pendidikan yang mengembangkan ekosistem
-              platform kampus dan asesmen digital untuk membantu institusi menjalankan proses akademik, pembelajaran,
-              administrasi, dan evaluasi secara lebih terhubung.
+              PT DigitalTech Solusi Nusantara adalah perusahaan teknologi pendidikan yang menyediakan solusi platform perguruan tinggi dan asesmen digital untuk pengelolaan akademik, administrasi, penjaminan mutu, dan evaluasi institusi.
             </p>
             <p className="mt-4 leading-8 text-slate-600">
               Campus Core mencakup E-Office, SPMI, SIAKAD, dan Assessment; DigitalTech Assess Suite mencakup CBT, OSCE, dan penilaian tutorial/PBL. Kedua lini produk dapat dipilih sesuai kebutuhan institusi.

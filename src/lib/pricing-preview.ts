@@ -70,7 +70,7 @@ export function quoteUrl(plan: string, scale: string, billing: Billing, monthly:
     "Paket: " + plan,
     "Skala: " + scale,
     "Pembayaran: " + period,
-    "Estimasi draft: " + estimate,
+    "Estimasi tarif: " + estimate,
     ...(regularMonthly != null && monthly != null ? ["Promo Assess Suite " + ASSESS_PROMO_PERCENT + "% dari tarif normal " + priceLabel(regularMonthly, billing) + "; mohon konfirmasi ketentuan promo."] : []),
     "Mohon informasi cakupan, implementasi, kapasitas, dan jadwal demo.",
   ].join("\n");

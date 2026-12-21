@@ -82,7 +82,7 @@ export function ProductPageFooter() {
         <div>
           <BrandLogo compact />
           <p className="mt-5 max-w-md text-sm leading-7 text-slate-600">
-            Education Technology Company yang mengembangkan Campus Core dan Assess Suite untuk
+            Education Technology Company yang menyediakan Campus Core dan Assess Suite untuk
             mendukung proses akademik dan operasional institusi.
           </p>
         </div>

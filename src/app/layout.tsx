@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   title: "DigitalTech Solusi Nusantara | Campus Core & Digital Assessment",
   description:
-    "DigitalTech Solusi Nusantara mengembangkan Campus Core dan Assess Suite untuk membantu perguruan tinggi mengintegrasikan proses akademik, pembelajaran, assessment, administrasi, dan layanan kampus.",
+    "DigitalTech Solusi Nusantara menyediakan Campus Core dan Assess Suite untuk pengelolaan administrasi digital, penjaminan mutu, akademik, serta asesmen institusi.",
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "DigitalTech Solusi Nusantara | Campus Core & Digital Assessment",
     description:
-      "DigitalTech Solusi Nusantara mengembangkan Campus Core dan Assess Suite untuk membantu perguruan tinggi mengintegrasikan proses akademik, pembelajaran, assessment, administrasi, dan layanan kampus.",
+      "DigitalTech Solusi Nusantara menyediakan Campus Core dan Assess Suite untuk pengelolaan administrasi digital, penjaminan mutu, akademik, serta asesmen institusi.",
     url: "https://digitaltechsolusi.com",
     siteName: "DigitalTech Solusi Nusantara",
     type: "website",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "DigitalTech Solusi Nusantara | Campus Core & Digital Assessment",
     description:
-      "DigitalTech Solusi Nusantara mengembangkan Campus Core dan Assess Suite untuk membantu perguruan tinggi mengintegrasikan proses akademik, pembelajaran, assessment, administrasi, dan layanan kampus.",
+      "DigitalTech Solusi Nusantara menyediakan Campus Core dan Assess Suite untuk pengelolaan administrasi digital, penjaminan mutu, akademik, serta asesmen institusi.",
     images: ["https://digitaltechsolusi.com/og-digitaltech.png"],
   },
 };

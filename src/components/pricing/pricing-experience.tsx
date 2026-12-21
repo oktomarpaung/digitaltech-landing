@@ -158,8 +158,8 @@ const included = [
 
 const faqs = [
   ["Bagaimana harga langganan dihitung?", "Harga Campus Core didasarkan pada jumlah mahasiswa aktif institusi. Assess Suite menggunakan jumlah peserta aktif terdaftar. Data alumni dan historis tidak otomatis menambah tier; definisi akhir mengikuti kontrak."],
-  ["Bagaimana pembayaran tahunan?", "Pembayaran di muka untuk 12 bulan dikenakan tarif setara 11 bulan. Pada simulasi promo Assess Suite, kalkulator memakai tarif promo sebagai dasar tarif tahunan. Ketentuan promosi final mengikuti penawaran resmi."],
-  ["Apa yang termasuk dalam biaya implementasi?", "Penyiapan tenant, konfigurasi struktur dan akses, migrasi data standar, pelatihan admin, simulasi, UAT, dan pendampingan go-live sesuai scope. Biaya jasa ini terpisah dari langganan."],
+  ["Bagaimana pembayaran tahunan?", "Pembayaran di muka untuk 12 bulan dikenakan tarif setara 11 bulan. Untuk paket Assess Suite, kalkulator menghitung pembayaran tahunan berdasarkan tarif promo. Ketentuan promosi final mengikuti penawaran resmi."],
+  ["Apa yang termasuk dalam biaya implementasi?", "Konfigurasi lingkungan institusi, struktur dan akses pengguna, migrasi data standar, pelatihan admin, validasi workflow, serta pendampingan aktivasi sesuai cakupan. Biaya jasa ini terpisah dari langganan."],
   ["Apakah dapat memilih modul tertentu?", "Ya, kalkulator Campus Core menyediakan fondasi Campus SIAKAD dan add-on. Kebutuhan modul mandiri atau integrasi dengan SIAKAD pihak lain ditinjau melalui konsultasi teknis."],
   ["Apakah OSCE dan Tutor termasuk Campus Assess?", "OSCE Assess dan Tutor Assess merupakan layanan khusus Assess Suite, tidak otomatis termasuk Campus Assess reguler. Cakupan irisan fungsi asesmen ditentukan dalam penawaran agar tidak terjadi penagihan ganda."],
   ["Bagaimana dengan pajak, AI, dan ujian serentak?", "Estimasi belum termasuk pajak. Kuota penyimpanan, AI, kapasitas ujian serentak, integrasi eksternal, SLA premium dan infrastruktur khusus ditetapkan setelah validasi kebutuhan."],
@@ -180,7 +180,7 @@ export function PricingExperience({ initialProduct = "campus" }: { initialProduc
   const modular = campus.core === null ? null : campus.core + addOns.reduce((sum, key) => sum + (campus[key] ?? 0), 0);
 
   const campusPlans: Plan[] = [
-    { name: "Campus Essential", subtitle: "Fondasi akademik untuk memulai digitalisasi kampus.", icon: GraduationCap, monthly: campus.core, features: ["Campus SIAKAD", "Master data dan kurikulum", "KRS, kelas, nilai, KHS dan transkrip", "Tugas akhir / KTI / skripsi", "Administrasi akademik"] },
+    { name: "Campus Essential", subtitle: "Pengelolaan akademik dan administrasi studi dalam satu paket.", icon: GraduationCap, monthly: campus.core, features: ["Campus SIAKAD", "Master data dan kurikulum", "KRS, kelas, nilai, KHS dan transkrip", "Tugas akhir / KTI / skripsi", "Administrasi akademik"] },
     { name: "Campus Integrated", subtitle: "Empat modul inti untuk akademik, mutu, administrasi, dan asesmen.", icon: Layers3, monthly: campus.integrated, highlight: true, savings: sumCampus !== null && campus.integrated !== null ? sumCampus - campus.integrated : 0, features: ["Campus SIAKAD", "Campus Quality / SPMI", "Campus Office / E-Office", "Campus Assess / Assessment", "Dukungan standar lintas modul"] },
     { name: "Campus Enterprise", subtitle: "Solusi bagi institusi besar dan kebutuhan infrastruktur khusus.", icon: Building2, monthly: null, features: ["Cakupan modul berdasarkan kebutuhan", "Skala institusi besar / beberapa kampus", "Integrasi dan migrasi khusus", "Infrastruktur dan SLA sesuai kontrak", "Penawaran yang disesuaikan"] },
   ];
@@ -315,16 +315,16 @@ export function PricingExperience({ initialProduct = "campus" }: { initialProduc
             <article className="rounded-2xl border border-slate-700 bg-[#0d192a] p-6 sm:p-7">
               <PackageCheck className="h-7 w-7 text-cyan-300" aria-hidden="true" />
               <h3 className="mt-4 text-xl font-bold">Implementasi & onboarding</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-300">Biaya jasa penyiapan tenant, konfigurasi, migrasi standar, pelatihan, UAT, dan pendampingan go-live sesuai ruang lingkup.</p>
+              <p className="mt-2 text-sm leading-6 text-slate-300">Biaya jasa penyiapan tenant, konfigurasi, migrasi standar, pelatihan, validasi workflow, dan pendampingan aktivasi sesuai ruang lingkup.</p>
               <p className="mt-5 text-xs uppercase tracking-wide text-slate-400">Estimasi biaya jasa awal</p>
               <p className="mt-2 text-2xl font-bold text-white tabular-nums">{product === "campus" && campus.setup !== null ? formatRupiah(campus.setup) : "Sesuai kebutuhan"}</p>
               <p className="mt-2 text-xs leading-5 text-slate-400">Terpisah dari langganan. Penyesuaian dan insentif mengikuti penawaran resmi.</p>
             </article>
             <article className="rounded-2xl border border-cyan-700/50 bg-gradient-to-br from-[#11324a] to-[#0d192a] p-6 sm:p-7">
               <ShieldCheck className="h-7 w-7 text-cyan-200" aria-hidden="true" />
-              <h3 className="mt-4 text-xl font-bold">Program Kampus Perintis</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-300">Bagi institusi yang ingin memulai implementasi bersama DigitalTech, diskusikan kesempatan pendampingan dan penawaran khusus.</p>
-              <a href={quoteUrl("Program Kampus Perintis", scale, billing, null)} target="_blank" rel="noopener noreferrer" className={"mt-6 inline-flex items-center gap-2 rounded-xl border border-cyan-300/50 bg-cyan-300/10 px-4 py-3 text-sm font-bold text-cyan-100 hover:bg-cyan-300/20 " + focus}>Diskusikan program ini <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+              <h3 className="mt-4 text-xl font-bold">Kemitraan Institusi</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-300">Konsultasikan kebutuhan, kombinasi produk, kapasitas, dan skema layanan untuk institusi Anda.</p>
+              <a href={quoteUrl("Kemitraan Institusi", scale, billing, null)} target="_blank" rel="noopener noreferrer" className={"mt-6 inline-flex items-center gap-2 rounded-xl border border-cyan-300/50 bg-cyan-300/10 px-4 py-3 text-sm font-bold text-cyan-100 hover:bg-cyan-300/20 " + focus}>Konsultasikan kebutuhan <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
             </article>
           </div>
         </div>

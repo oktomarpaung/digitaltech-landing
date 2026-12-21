@@ -62,12 +62,12 @@ const products = [
   {
     name: "Tutor Assess",
     label: "Tutorial dan PBL",
-    copy: "Sistem penilaian tutorial/PBL untuk absensi, rubrik, draft, submit final, dokumentasi tutor, dan rekap nilai mahasiswa.",
+    copy: "Sistem penilaian tutorial/PBL untuk absensi, rubrik, draf, pengiriman final, dokumentasi tutor, dan rekap nilai mahasiswa.",
     image: "/screenshots/tutor/tutor-form-penilaian-2.png",
     alt: "Form penilaian tutorial Tutor Assess",
     demo: demos.tutor,
     icon: UsersRound,
-    features: ["Tutorial I dan II", "Rubrik aktif", "Draft dan submit final", "Rekap nilai tutorial"],
+    features: ["Tutorial I dan II", "Rubrik aktif", "Draf dan pengiriman final", "Rekap nilai tutorial"],
   },
 ] as const;
 
@@ -103,7 +103,7 @@ export default function AssessSuitePage() {
               </h1>
               <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
                 Satu rangkaian produk untuk menyelenggarakan CBT, OSCE, dan penilaian tutorial/PBL
-                dengan workflow yang dirancang untuk institusi pendidikan dan kesehatan.
+                dengan workflow terstruktur untuk institusi pendidikan dan kesehatan.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="#produk" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-slate-950 px-6 text-sm font-semibold text-white shadow-lg shadow-slate-300 hover:bg-slate-800">
@@ -130,7 +130,7 @@ export default function AssessSuitePage() {
                 <div className="relative mt-3 aspect-[16/10] overflow-hidden rounded-2xl bg-slate-100">
                   <Image
                     src="/screenshots/cbt/cbt-word-ai-preview.png"
-                    alt="Preview Impor Soal Word Berbasis AI pada CBT Assess"
+                    alt="Tampilan Impor Soal Word Berbasis AI pada CBT Assess"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 52vw"
@@ -208,10 +208,10 @@ export default function AssessSuitePage() {
               </h2>
               <p className="mt-5 text-base leading-8 text-slate-600">
                 Upload file Word dosen, lalu CBT Assess membantu membaca struktur soal, mendeteksi opsi,
-                kunci jawaban, media, tabel, dan rumus sebelum menampilkan preview koreksi.
+                kunci jawaban, media, tabel, dan rumus sebelum menampilkan tinjauan hasil impor.
               </p>
               <ul className="mt-6 grid gap-3 text-sm text-slate-700 sm:grid-cols-2">
-                {["Deteksi soal dan opsi", "Deteksi kunci jawaban", "Confidence score", "Preview sebelum simpan", "Media, tabel, dan rumus", "Migrasi soal lama"].map((item) => (
+                {["Deteksi soal dan opsi", "Deteksi kunci jawaban", "Confidence score", "Tinjau sebelum simpan", "Media, tabel, dan rumus", "Migrasi soal lama"].map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <Check className="h-4 w-4 shrink-0 text-cyan-700" aria-hidden="true" />
                     {item}
@@ -241,7 +241,7 @@ export default function AssessSuitePage() {
           <ProductSectionHeading
             eyebrow="Product Screenshots"
             title="Tampilan Nyata Produk Assess Suite"
-            description="Cuplikan aplikasi CBT Assess, OSCE Assess, dan Tutor Assess yang tersedia untuk didemonstrasikan kepada institusi."
+            description="Cuplikan antarmuka CBT Assess, OSCE Assess, dan Tutor Assess."
           />
           <div className="mx-auto mt-10 grid max-w-7xl gap-5 md:grid-cols-2 lg:grid-cols-3">
             {screenshots.map(({ src, alt, title, product }) => (
@@ -279,7 +279,7 @@ export default function AssessSuitePage() {
           <ProductSectionHeading
             eyebrow="Demo Produk"
             title="Lihat Workflow Assess Suite secara Langsung"
-            description="Buka demo produk yang relevan atau jadwalkan sesi bersama tim kami untuk membahas kebutuhan institusi Anda."
+            description="Jelajahi aplikasi atau jadwalkan konsultasi untuk menemukan konfigurasi asesmen yang sesuai."
           />
           <div className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-3">
             {products.map(({ name, demo, icon: Icon }) => (
@@ -305,7 +305,7 @@ export default function AssessSuitePage() {
             <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Assess Suite</p>
-                <h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">Siapkan Asesmen Digital Institusi Anda</h2>
+                <h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">Solusi Asesmen Digital untuk Institusi Anda</h2>
                 <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-300">
                   Diskusikan kombinasi CBT Assess, OSCE Assess, dan Tutor Assess serta skema implementasi yang sesuai.
                 </p>
