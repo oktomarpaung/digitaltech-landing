@@ -16,6 +16,8 @@ import { BrandLogo } from "@/components/brand";
 import { SurveyForm } from "@/components/suara-kampus/survey-form";
 
 export const metadata: Metadata = {
+  // Preserve historical survey links without advertising the archived campaign.
+  robots: { index: false, follow: false },
   title: "Suara Kampus Digital 2026 | DigitalTech",
   description:
     "Bagikan pengalaman dan kebutuhan digital perguruan tinggi melalui Suara Kampus Digital 2026 dan bantu DigitalTech membangun Campus Core berdasarkan masalah nyata kampus.",

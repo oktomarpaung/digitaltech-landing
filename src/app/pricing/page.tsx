@@ -5,7 +5,7 @@ import { PricingExperience } from "@/components/pricing/pricing-experience";
 export const metadata: Metadata = {
   title: "Harga & Paket Berlangganan | DigitalTech",
   description: "Paket langganan Campus Core dan DigitalTech Assess Suite. Pilih modul, skala institusi, dan periode pembayaran.",
-  robots: { index: false, follow: false },
+  robots: process.env.VERCEL_ENV === "production" ? { index: true, follow: true } : { index: false, follow: false },
   alternates: { canonical: "https://digitaltechsolusi.com/pricing" },
 };
 
