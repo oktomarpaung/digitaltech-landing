@@ -73,7 +73,7 @@ function PlanCard({ plan, scale, billing }: { plan: Plan; scale: string; billing
             {promo && <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1"><span className="text-xs font-semibold text-slate-400">Harga normal</span><s className="text-sm font-semibold tabular-nums text-slate-400 decoration-amber-300/80">{priceLabel(plan.regularMonthly ?? null, billing)}</s></div>}
             <p className={"text-[clamp(1.35rem,2.25vw,2.05rem)] font-extrabold leading-tight tracking-[-0.045em] tabular-nums " + (promo ? "text-amber-200" : highlighted ? "text-cyan-200" : "text-white")}>{priceLabel(plan.monthly, billing)}</p>
             <p className="mt-1 text-sm text-slate-300">/ {billing === "annual" ? "tahun" : "bulan"}</p>
-            {promo && <p className="mt-2 text-xs font-semibold text-amber-200">Hemat {formatRupiah(billedPrice((plan.regularMonthly ?? 0) - (plan.monthly ?? 0), billing))} / {billing === "annual" ? "tahun" : "bulan"}</p>
+            {promo && <p className="mt-2 text-xs font-semibold text-amber-200">Hemat {formatRupiah(billedPrice((plan.regularMonthly ?? 0) - (plan.monthly ?? 0), billing))} / {billing === "annual" ? "tahun" : "bulan"}</p>}
             {billing === "annual" && (
               <p className="mt-2 text-xs leading-5 text-emerald-300">Hemat {formatRupiah(plan.monthly)} / tahun · efektif {formatRupiah(billedPrice(plan.monthly, "annual") / 12)} / bulan</p>
             )}
