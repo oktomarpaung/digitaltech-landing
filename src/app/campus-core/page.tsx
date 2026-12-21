@@ -29,12 +29,12 @@ import {
 export const metadata: Metadata = {
   title: "Campus Core | Integrated University Platform | DigitalTech",
   description:
-    "Campus Core adalah ekosistem platform kampus terintegrasi yang sedang dikembangkan PT DigitalTech Solusi Nusantara menuju Early Access Oktober 2026.",
+    "Campus Core adalah ekosistem platform kampus terintegrasi yang dikembangkan dan divalidasi secara bertahap oleh PT DigitalTech Solusi Nusantara.",
   alternates: { canonical: "https://digitaltechsolusi.com/campus-core" },
   openGraph: {
     title: "Campus Core | Integrated University Platform",
     description:
-      "Satu fondasi data untuk menghubungkan proses akademik dan operasional perguruan tinggi. Early Access Oktober 2026.",
+      "Satu fondasi data untuk menghubungkan proses akademik dan operasional perguruan tinggi. Dikembangkan dan divalidasi secara bertahap.",
     url: "https://digitaltechsolusi.com/campus-core",
     siteName: "DigitalTech Solusi Nusantara",
     type: "website",
@@ -90,7 +90,7 @@ export default function CampusCorePage() {
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-white px-3 py-1.5 text-xs font-semibold tracking-wide text-cyan-800 shadow-sm">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
-                EARLY ACCESS — OCTOBER 2026
+                PENGEMBANGAN & VALIDASI
               </span>
               <p className="mt-7 text-sm font-semibold uppercase tracking-[0.18em] text-cyan-700">Campus Core</p>
               <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-[1.08] text-slate-950 sm:text-5xl lg:text-6xl">
@@ -102,15 +102,15 @@ export default function CampusCorePage() {
                 mahasiswa melalui satu ekosistem data.
               </p>
               <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-500">
-                Modul akan tersedia bertahap menuju program Early Access Oktober 2026. Informasi pada
+                Modul akan diperkenalkan bertahap sesuai kesiapan dan hasil validasi. Informasi pada
                 halaman ini menggambarkan arah produk, bukan klaim bahwa seluruh modul telah tersedia.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="/suara-kampus#survey"
+                  href="/#demo"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-slate-950 px-6 text-sm font-semibold text-white shadow-lg shadow-slate-300 transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
                 >
-                  Daftar Minat Early Access
+                  Jadwalkan Diskusi
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
@@ -128,7 +128,7 @@ export default function CampusCorePage() {
                 <div className="flex items-center justify-between border-b border-slate-200 pb-4">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.15em] text-cyan-700">Rancangan Ekosistem</p>
-                    <p className="mt-1 text-sm font-semibold text-slate-950">Campus Core Early Access</p>
+                    <p className="mt-1 text-sm font-semibold text-slate-950">Campus Core</p>
                   </div>
                   <span className="rounded-full bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-800">In Development</span>
                 </div>
@@ -276,7 +276,7 @@ export default function CampusCorePage() {
           <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl bg-slate-950 px-6 py-12 text-white shadow-2xl shadow-slate-300 sm:px-10 lg:px-14">
             <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Early Access October 2026</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Pengembangan & Validasi</p>
                 <h2 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight sm:text-4xl">
                   Bantu Kami Membentuk Campus Core dari Masalah Nyata Kampus
                 </h2>

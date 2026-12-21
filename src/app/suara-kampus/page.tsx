@@ -121,7 +121,7 @@ export default function SuaraKampusPage() {
               DigitalTech Solusi Nusantara sedang melakukan pemetaan kebutuhan digital perguruan tinggi untuk memahami masalah yang benar-benar dihadapi kampus dalam aktivitas akademik dan operasional sehari-hari.
             </p>
             <p className="mt-4 max-w-3xl leading-7 text-slate-600">
-              Pandangan Anda akan menjadi salah satu dasar pertimbangan prioritas pengembangan Campus Core sebelum peluncuran Oktober 2026.
+              Pandangan Anda akan menjadi salah satu dasar pertimbangan prioritas pengembangan dan validasi kebutuhan Campus Core.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a href="#survey" className="inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-700 px-6 font-bold text-white shadow-lg shadow-cyan-200 transition hover:-translate-y-0.5 hover:from-cyan-700 hover:to-blue-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100">

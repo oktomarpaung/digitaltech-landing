@@ -122,7 +122,7 @@ const ecosystems: EcosystemCard[] = [
       "Campus Admission",
       "Student & Lecturer Platform",
     ],
-    badge: "EARLY ACCESS — OCTOBER 2026",
+    badge: "PENGEMBANGAN & VALIDASI",
     cta: "Jelajahi Campus Core",
     href: "/campus-core",
     icon: GraduationCap,
@@ -318,7 +318,7 @@ const companyHighlights = [
   ["Legal entity", "PT DigitalTech Solusi Nusantara"],
   ["Fokus", "Education Technology Company"],
   ["Ekosistem", "Campus Core dan DigitalTech Assess Suite"],
-  ["Status Campus Core", "Early Access — October 2026"],
+  ["Status Campus Core", "Dalam pengembangan & validasi"],
   ["Assess Suite", "Available Now"],
   ["Kontak resmi", `WhatsApp: 0813-9788-650 | Email: ${officialEmail}`],
 ];
@@ -391,7 +391,7 @@ function HeroMockup() {
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">Campus Core</p>
             <h3 className="mt-3 text-2xl font-black leading-tight">Integrated University Platform</h3>
             <p className="mt-4 text-sm leading-6 text-slate-300">
-              Early Access October 2026. Modul dikembangkan bertahap untuk menghubungkan data akademik dan layanan kampus.
+              Modul dikembangkan dan divalidasi secara bertahap untuk menghubungkan data akademik dan layanan kampus.
             </p>
             <div className="mt-5 grid gap-2">
               {["SIAKAD", "LMS", "E-Office", "Quality"].map((item) => (
@@ -599,20 +599,20 @@ export default function Home() {
           <motion.div initial="hidden" animate="visible" transition={{ duration: 0.65, ease: "easeOut" }} variants={fadeUp}>
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-cyan-200 bg-white px-4 py-2 text-xs font-black uppercase tracking-wide text-cyan-700 shadow-sm">
               <Sparkles className="h-4 w-4" />
-              Campus Core — Early Access October 2026
+              Campus Core — Pengembangan & Validasi
             </div>
 
             <p className="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-slate-500">PT DigitalTech Solusi Nusantara</p>
             <h1 className="mt-4 max-w-4xl text-4xl font-black leading-[1.08] tracking-tight text-slate-950 max-[420px]:text-[2.55rem] sm:text-5xl lg:text-[4.25rem]">
-              Teknologi Pendidikan yang Menghubungkan{" "}
+              Satu Ekosistem Digital untuk{" "}
               <span className="bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent">
-                Seluruh Proses Kampus
+                Kampus yang Lebih Terhubung
               </span>
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-              Bangun operasional perguruan tinggi yang lebih terintegrasi melalui satu ekosistem digital, mulai dari
-              akademik, pembelajaran, assessment, administrasi, hingga layanan mahasiswa.
+              DigitalTech menghadirkan Assess Suite untuk asesmen akademik dan mengembangkan Campus Core untuk menyatukan
+              proses akademik, pembelajaran, administrasi, dan layanan mahasiswa.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
@@ -625,10 +625,10 @@ export default function Home() {
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
-                href="/suara-kampus"
+                href="#demo"
                 className="inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-slate-950 px-6 font-bold text-white shadow-lg shadow-slate-300/80 transition-all hover:-translate-y-0.5 hover:bg-slate-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100"
               >
-                Ikuti Suara Kampus Digital 2026
+                Jadwalkan Demo
                 <ArrowRight className="h-5 w-5" />
               </a>
               <a
@@ -789,7 +789,7 @@ export default function Home() {
               Kami Tidak Ingin Membangun Campus Core Berdasarkan Asumsi
             </h2>
             <p className="mt-5 text-lg leading-8 text-slate-300">
-              Sebelum Campus Core diluncurkan, kami ingin mendengar langsung pengalaman orang-orang yang menjalankan
+              Dalam pengembangan Campus Core, kami ingin mendengar langsung pengalaman orang-orang yang menjalankan
               perguruan tinggi setiap hari.
             </p>
             <div className="mt-6 rounded-3xl border border-cyan-300/30 bg-white/10 p-5 backdrop-blur">
@@ -975,7 +975,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="tentang" className="border-y border-slate-200 bg-slate-50 px-5 py-20 sm:px-6 lg:px-8">
+      <section id="tentang" className="scroll-mt-36 lg:scroll-mt-24 border-y border-slate-200 bg-slate-50 px-5 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
           <motion.div
             initial="hidden"
@@ -994,7 +994,7 @@ export default function Home() {
               administrasi, dan evaluasi secara lebih terhubung.
             </p>
             <p className="mt-4 leading-8 text-slate-600">
-              Campus Core sedang disiapkan sebagai integrated university platform dengan Early Access pada Oktober 2026,
+              Campus Core sedang dikembangkan dan divalidasi secara bertahap sebagai integrated university platform,
               sementara DigitalTech Assess Suite telah tersedia untuk kebutuhan CBT, OSCE, dan penilaian tutorial/PBL.
             </p>
           </motion.div>
@@ -1022,7 +1022,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="demo" className="bg-white px-5 py-20 pb-28 sm:px-6 sm:pb-24 lg:px-8">
+      <section id="demo" className="scroll-mt-36 lg:scroll-mt-24 bg-white px-5 py-20 pb-28 sm:px-6 sm:pb-24 lg:px-8">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -1033,17 +1033,17 @@ export default function Home() {
         >
           <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-start lg:p-10">
             <div>
-              <p className="text-sm font-bold uppercase text-cyan-600">Final CTA</p>
+              <p className="text-sm font-bold uppercase text-cyan-600">Konsultasi & Demo</p>
               <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
-                Mari Membentuk Masa Depan Kampus Digital
+                Diskusikan Solusi Digital untuk Kampus Anda
               </h2>
               <p className="mt-4 max-w-3xl leading-8 text-slate-600">
-                Jika Anda bekerja di perguruan tinggi, pengalaman Anda dapat membantu kami membangun platform yang lebih
-                relevan dengan pekerjaan nyata di kampus.
+                Ceritakan kebutuhan institusi Anda untuk menjadwalkan demo Assess Suite atau berdiskusi mengenai Campus Core
+                bersama tim DigitalTech.
               </p>
 
               <div className="mt-7 grid gap-3">
-                {["Ikuti Suara Kampus Digital 2026", "Jadwalkan diskusi dengan DigitalTech", "Lihat demo Assess Suite"].map((item) => (
+                {["Diskusi kebutuhan institusi", "Demo produk yang relevan", "Pemetaan opsi implementasi"].map((item) => (
                   <div key={item} className="flex items-center gap-3 rounded-2xl border border-cyan-100 bg-white/80 px-4 py-3 text-sm font-black text-slate-700 shadow-sm">
                     <Check className="h-4 w-4 text-cyan-600" />
                     {item}
@@ -1152,9 +1152,12 @@ export default function Home() {
                 type="submit"
                 className="mt-5 inline-flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 font-black text-white shadow-lg shadow-cyan-200/70 transition-all hover:-translate-y-0.5 hover:from-cyan-600 hover:to-blue-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100"
               >
-                Jadwalkan Diskusi dengan DigitalTech
+                Ajukan Jadwal via WhatsApp
                 <ArrowRight className="h-5 w-5" />
               </button>
+              <p className="mt-3 text-center text-xs leading-5 text-slate-500">
+                WhatsApp akan terbuka dengan pesan yang telah diisi. Kirim pesan tersebut untuk melanjutkan permintaan jadwal.
+              </p>
             </form>
           </div>
         </motion.div>
