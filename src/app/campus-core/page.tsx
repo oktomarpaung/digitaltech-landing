@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CampusCoreShowcase } from "@/components/products/campus-core-showcase";
 import { campusCoreScenarioModules } from "@/lib/campus-core-marketing-preview";
 import {
   ArrowRight,
@@ -29,7 +30,7 @@ import {
 export const metadata: Metadata = {
   title: "Campus Core | Integrated University Platform | DigitalTech",
   description:
-    "Preview skenario Campus Core: platform perguruan tinggi dengan empat modul yang diasumsikan siap implementasi — SPMI, SIAKAD, E-Office, dan Assessment.",
+    "Preview skenario Campus Core: platform perguruan tinggi dengan empat modul yang diasumsikan siap implementasi — E-Office, SPMI, SIAKAD, dan Assessment.",
   alternates: { canonical: "https://digitaltechsolusi.com/campus-core" },
   openGraph: {
     title: "Campus Core | Integrated University Platform",
@@ -88,63 +89,81 @@ export default function CampusCorePage() {
       <ProductPageHeader current="campus-core" />
 
       <main>
-        <section className="relative isolate overflow-hidden border-b border-slate-200 bg-[linear-gradient(135deg,#f8fdff_0%,#ffffff_48%,#f6f5ff_100%)]">
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_78%_25%,rgba(6,182,212,0.13),transparent_30%)]" />
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-24">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold tracking-wide text-emerald-800">
-                <BadgeCheck className="h-4 w-4" aria-hidden="true" />
-                SIAP IMPLEMENTASI
-              </span>
-              <p className="mt-7 text-sm font-semibold uppercase tracking-[0.18em] text-cyan-700">Campus Core</p>
-              <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-[1.08] text-slate-950 sm:text-5xl lg:text-6xl">
-                Satu Fondasi Data untuk Perjalanan Kampus yang Lebih Terhubung
+        <section className="relative isolate overflow-hidden bg-[#060d19] text-white">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{backgroundImage:"radial-gradient(ellipse at 78% 28%,rgba(8,145,178,.23),transparent 50%),radial-gradient(ellipse at 95% 90%,rgba(99,102,241,.2),transparent 48%),radial-gradient(ellipse at 0% 10%,rgba(30,64,175,.14),transparent 40%),linear-gradient(rgba(117,180,211,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(117,180,211,.045) 1px,transparent 1px)",backgroundSize:"auto,auto,auto,56px 56px,56px 56px"}} />
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-14 sm:px-6 sm:py-20 lg:grid-cols-[0.90fr_1.10fr] lg:gap-12 lg:px-8 lg:py-24">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-3 py-1.5 text-xs font-bold tracking-wide text-emerald-200">
+                  <BadgeCheck className="h-4 w-4" aria-hidden="true" /> SIAP IMPLEMENTASI
+                </span>
+                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">4 Modul Inti</span>
+              </div>
+              <p className="mt-8 text-sm font-bold uppercase tracking-[0.22em] text-cyan-300">Campus Core</p>
+              <h1 className="mt-3 max-w-2xl text-4xl font-black leading-[1.07] tracking-[-0.045em] text-white sm:text-5xl lg:text-[clamp(2.75rem,4.4vw,4.5rem)]">
+                Kampus digital.
+                <span className="block bg-gradient-to-r from-cyan-200 via-cyan-400 to-blue-300 bg-clip-text text-transparent">Terhubung dalam satu sistem.</span>
               </h1>
-              <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
-                Campus Core adalah integrated university platform untuk pengelolaan penjaminan mutu, akademik,
-                administrasi, dan asesmen perguruan tinggi. Mulai dari empat modul inti dan kembangkan secara bertahap sesuai kebutuhan institusi.
+              <p className="mt-6 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+                Satu platform untuk administrasi digital, penjaminan mutu, akademik, dan asesmen. Bangun ekosistem kampus yang lebih efisien dengan data dan workflow yang terstruktur.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  href="/#demo"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-slate-950 px-6 text-sm font-semibold text-white shadow-lg shadow-slate-300 transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
-                >
-                  Jadwalkan Demo Campus Core
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-slate-200">
+                {readyModules.map(({ key, label, icon: Icon }) => (
+                  <Link key={key} href={"#modul-" + key} className="flex min-h-10 min-w-0 items-center gap-2 rounded-lg border border-slate-700/70 bg-white/[0.035] px-3 py-2 transition hover:border-cyan-400/70 hover:bg-cyan-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
+                    <Icon className="h-4 w-4 flex-none text-cyan-300" aria-hidden="true" />
+                    <span className="text-xs font-semibold leading-5 sm:text-sm">{label}</span>
+                  </Link>
+                ))}
+              </div>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Link href="/#demo" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-cyan-300 px-5 text-sm font-bold text-[#061523] shadow-[0_0_35px_rgba(34,211,238,.22)] transition hover:bg-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#081322]">
+                  Jadwalkan Demo Campus Core <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <Link
-                  href="#modul-campus"
-                  className="inline-flex h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-6 text-sm font-semibold text-slate-800 hover:border-cyan-300 hover:bg-cyan-50"
-                >
+                <Link href="#modul-campus" className="inline-flex min-h-14 items-center justify-center rounded-xl border border-slate-600 bg-white/[0.04] px-5 text-sm font-bold text-white transition hover:border-cyan-400 hover:bg-cyan-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
                   Jelajahi Modul
                 </Link>
               </div>
             </div>
+            <CampusCoreShowcase />
+          </div>
+        </section>
 
-            <div className="relative mx-auto w-full max-w-xl">
-              <div className="absolute -inset-8 -z-10 rounded-full bg-cyan-200/30 blur-3xl" />
-              <div className="rounded-3xl border border-white/80 bg-white/85 p-5 shadow-2xl shadow-slate-200/70 backdrop-blur-xl sm:p-7">
-                <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.15em] text-cyan-700">4 Modul Inti</p>
-                    <p className="mt-1 text-sm font-semibold text-slate-950">Campus Core</p>
+        <section id="modul-campus" className="scroll-mt-32 border-y border-slate-800 bg-[#0a1627] px-4 py-14 text-white sm:px-6 sm:py-20 lg:px-8">
+          <div className="mx-auto max-w-6xl">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">Modul Campus Core</p>
+            <h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">Empat modul. Satu fondasi.</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">Pilih modul yang tepat untuk kebutuhan administrasi, mutu, akademik, dan asesmen institusi Anda.</p>
+          </div>
+          <div className="mx-auto mt-10 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {readyModules.map(({ key, name, label, detail, icon: Icon }) => (
+              <article key={key} id={"modul-" + key} className={"group flex min-w-0 scroll-mt-32 flex-col rounded-2xl border p-5 shadow-lg transition duration-200 hover:-translate-y-1 hover:border-cyan-300/60 " + (key === "office" ? "border-cyan-400/60 bg-gradient-to-br from-[#13334a] via-[#10243a] to-[#101d2e] shadow-cyan-950/40" : "border-slate-700/80 bg-[#101e31] shadow-black/10")}>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-300/25 bg-cyan-400/10 text-cyan-200">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-800">Siap implementasi</span>
+                  <span className="rounded-full bg-emerald-400/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-200">Siap implementasi</span>
                 </div>
-                <div className="mt-5 grid grid-cols-2 gap-3">
-                  {readyModules.map(({ key, label, name, icon: Icon }) => (
-                    <div key={key} className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
-                      <Icon className="h-6 w-6 text-cyan-700" aria-hidden="true" />
-                      <p className="mt-3 text-sm font-semibold leading-5 text-slate-950">{label}</p>
-                      <p className="mt-1 text-xs text-slate-500">{name}</p>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4 rounded-2xl border border-cyan-200 bg-cyan-50 p-4 text-center">
-                  <p className="text-xs font-medium text-cyan-800">Shared Data Foundation</p>
-                  <p className="mt-1 text-sm font-semibold text-slate-950">Satu sumber data • Integrasi lintas modul</p>
-                </div>
-              </div>
+                <h3 className="mt-5 text-xl font-bold text-white">{label}</h3>
+                <p className="mt-1 text-xs font-semibold text-cyan-200">{name}</p>
+                <p className="mt-3 flex-1 text-sm leading-6 text-slate-300">{detail}</p>
+                <Link href="/#demo" className="mt-5 inline-flex items-center gap-2 border-t border-slate-700 pt-4 text-sm font-semibold text-cyan-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
+                  Jadwalkan Demo <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </div>
+          <div className="mx-auto mt-14 max-w-6xl">
+            <h3 className="text-xl font-semibold text-white">Roadmap pengembangan berikutnya</h3>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {roadmapModules.map(({ key, label, name, detail, icon: Icon }) => (
+                <article key={key} className="rounded-2xl border border-slate-700/70 bg-[#0c192a] p-5">
+                  <Icon className="h-5 w-5 text-slate-400" aria-hidden="true" />
+                  <h4 className="mt-4 font-semibold text-slate-100">{label}</h4>
+                  {name !== label && <p className="mt-1 text-xs font-medium text-slate-400">{name}</p>}
+                  <p className="mt-2 text-sm leading-6 text-slate-300">{detail}</p>
+                  <p className="mt-4 text-xs font-semibold text-slate-400">Roadmap</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -187,46 +206,6 @@ export default function CampusCorePage() {
                 <p className="mt-3 text-sm leading-7 text-slate-600">{copy}</p>
               </article>
             ))}
-          </div>
-        </section>
-
-        <section id="modul-campus" className="scroll-mt-32 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <ProductSectionHeading
-            eyebrow="Modul Campus Core"
-            title="Mulai dari Empat Modul Inti"
-            description="Empat modul inti menjadi pilihan implementasi. Modul lain berada dalam roadmap pengembangan."
-          />
-          <div className="mx-auto mt-10 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {readyModules.map(({ key, name, label, detail, icon: Icon }) => (
-              <article key={key} className="flex flex-col rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800">Siap implementasi</span>
-                </div>
-                <h3 className="mt-5 text-lg font-semibold text-slate-950">{label}</h3>
-                <p className="mt-1 text-xs font-semibold text-cyan-700">{name}</p>
-                <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">{detail}</p>
-                <Link href="/#demo" className="mt-5 inline-flex items-center gap-2 border-t border-slate-100 pt-4 text-sm font-semibold text-cyan-700 hover:text-cyan-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500">
-                  Jadwalkan Demo <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </article>
-            ))}
-          </div>
-          <div className="mx-auto mt-14 max-w-6xl">
-            <h3 className="text-xl font-semibold text-slate-950">Roadmap pengembangan berikutnya</h3>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {roadmapModules.map(({ key, label, name, detail, icon: Icon }) => (
-                <article key={key} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                  <Icon className="h-5 w-5 text-slate-500" aria-hidden="true" />
-                  <h4 className="mt-4 font-semibold text-slate-950">{label}</h4>
-                  {name !== label && <p className="mt-1 text-xs font-medium text-slate-500">{name}</p>}
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{detail}</p>
-                  <p className="mt-4 text-xs font-semibold text-amber-700">Roadmap</p>
-                </article>
-              ))}
-            </div>
           </div>
         </section>
 

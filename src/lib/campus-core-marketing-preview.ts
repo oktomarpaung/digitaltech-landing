@@ -6,6 +6,13 @@ export const campusCoreScenarioNotice =
 
 export const campusCoreScenarioModules = [
   {
+    key: "office",
+    name: "Campus Office",
+    label: "E-Office",
+    detail: "Pengajuan layanan, persuratan, disposisi, verifikasi, dan persetujuan.",
+    ready: true,
+  },
+  {
     key: "quality",
     name: "Campus Quality",
     label: "SPMI / Quality",
@@ -17,13 +24,6 @@ export const campusCoreScenarioModules = [
     name: "Campus SIAKAD",
     label: "SIAKAD",
     detail: "Data akademik, kurikulum, KRS, kelas, nilai, dan riwayat studi.",
-    ready: true,
-  },
-  {
-    key: "office",
-    name: "Campus Office",
-    label: "E-Office",
-    detail: "Pengajuan layanan, persuratan, disposisi, verifikasi, dan persetujuan.",
     ready: true,
   },
   {

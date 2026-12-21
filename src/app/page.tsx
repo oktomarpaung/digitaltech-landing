@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
 import { BrandLogo, WhatsAppIcon } from "@/components/brand";
-import { campusTiers, assessTiers, priceLabel } from "@/lib/pricing-preview";
+import { campusTiers, assessTiers, priceLabel, assessPromoPrice, ASSESS_PROMO_PERCENT } from "@/lib/pricing-preview";
 import { readyCampusModules, roadmapCampusModules } from "@/lib/campus-core-marketing-preview";
 import {
   ArrowRight,
@@ -296,9 +296,9 @@ const companyHighlights = [
 
 const interestOptions = [
   "Campus Core — Demo 4 Modul",
+  "Campus Office / E-Office",
   "Campus Quality / SPMI",
   "Campus SIAKAD",
-  "Campus Office / E-Office",
   "Campus Assess / Assessment",
   "Campus Core — Minat Modul Roadmap",
   "DigitalTech Assess Suite",
@@ -693,17 +693,21 @@ export default function Home() {
           <div className="grid gap-3">
             <div className="rounded-2xl border border-cyan-400/40 bg-[#0b1a2d]/90 p-5">
               <p className="text-sm font-semibold text-cyan-200">Campus Integrated</p>
-              <p className="mt-2 text-xs text-slate-300">SPMI · SIAKAD · E-Office · Assessment</p>
+              <p className="mt-2 text-xs text-slate-300">E-Office · SPMI · SIAKAD · Assessment</p>
               <p className="mt-4 text-xs text-slate-400">Mulai dari</p>
               <p className="mt-1 text-2xl font-extrabold tracking-tight text-white tabular-nums sm:text-3xl">{priceLabel(campusTiers[0].integrated,"monthly")} <span className="text-sm font-medium text-slate-300">/ bulan</span></p>
               <p className="mt-1 text-xs text-slate-400">1–500 mahasiswa aktif</p>
             </div>
-            <div className="rounded-2xl border border-slate-600/70 bg-[#0b1a2d]/90 p-5">
-              <p className="text-sm font-semibold text-cyan-200">Medical Assessment Suite</p>
+            <div className="relative overflow-hidden rounded-2xl border border-amber-300/45 bg-gradient-to-br from-[#292037] to-[#0b1a2d] p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-sm font-semibold text-white">Medical Assessment Suite</p>
+                <span className="rounded-full bg-gradient-to-r from-amber-300 to-orange-300 px-3 py-1 text-[11px] font-black text-[#291706]">PROMO −{ASSESS_PROMO_PERCENT}%</span>
+              </div>
               <p className="mt-2 text-xs text-slate-300">CBT · OSCE · Tutor Assess</p>
-              <p className="mt-4 text-xs text-slate-400">Mulai dari</p>
-              <p className="mt-1 text-2xl font-extrabold tracking-tight text-white tabular-nums sm:text-3xl">{priceLabel(assessTiers[0].suite,"monthly")} <span className="text-sm font-medium text-slate-300">/ bulan</span></p>
+              <p className="mt-4 text-xs text-slate-400">Mulai dari <s className="ml-1 text-sm">{priceLabel(assessTiers[0].suite,"monthly")}</s></p>
+              <p className="mt-1 text-2xl font-extrabold tracking-tight text-amber-200 tabular-nums sm:text-3xl">{priceLabel(assessPromoPrice(assessTiers[0].suite),"monthly")} <span className="text-sm font-medium text-slate-300">/ bulan</span></p>
               <p className="mt-1 text-xs text-slate-400">1–500 peserta aktif</p>
+              <a href="/pricing?product=assess" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-amber-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">Lihat semua paket promo <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
             </div>
           </div>
         </div>
@@ -921,7 +925,7 @@ export default function Home() {
               administrasi, dan evaluasi secara lebih terhubung.
             </p>
             <p className="mt-4 leading-8 text-slate-600">
-              Campus Core mencakup SPMI, SIAKAD, E-Office, dan Assessment; DigitalTech Assess Suite mencakup CBT, OSCE, dan penilaian tutorial/PBL. Kedua lini produk dapat dipilih sesuai kebutuhan institusi.
+              Campus Core mencakup E-Office, SPMI, SIAKAD, dan Assessment; DigitalTech Assess Suite mencakup CBT, OSCE, dan penilaian tutorial/PBL. Kedua lini produk dapat dipilih sesuai kebutuhan institusi.
             </p>
           </motion.div>
 

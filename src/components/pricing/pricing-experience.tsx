@@ -22,6 +22,8 @@ import {
 import type { LucideIcon } from "lucide-react";
 import {
   assessTiers,
+  assessPromoPrice,
+  ASSESS_PROMO_PERCENT,
   billedPrice,
   campusAddOns,
   campusTiers,
@@ -39,6 +41,7 @@ type Plan = {
   icon: LucideIcon;
   features: readonly string[];
   monthly: number | null;
+  regularMonthly?: number | null;
   highlight?: boolean;
   savings?: number;
 };
@@ -48,25 +51,29 @@ const focus = "focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 function PlanCard({ plan, scale, billing }: { plan: Plan; scale: string; billing: Billing }) {
   const Icon = plan.icon;
   const highlighted = Boolean(plan.highlight);
+  const promo = plan.regularMonthly != null && plan.monthly != null;
   return (
     <article className={"relative flex h-full min-w-0 flex-col rounded-[1.45rem] border p-5 transition duration-300 hover:-translate-y-1 sm:p-6 " + (highlighted ? "border-cyan-400/80 bg-gradient-to-b from-[#123049] via-[#112137] to-[#0b1728] shadow-[0_0_48px_rgba(34,211,238,0.13)]" : "border-slate-700/80 bg-[#0e1a2c] hover:border-cyan-500/60")}>
       <div className="flex min-h-11 items-center justify-between gap-2">
         <span className={"flex h-11 w-11 flex-none items-center justify-center rounded-xl border " + (highlighted ? "border-cyan-300/30 bg-cyan-300/15 text-cyan-200" : "border-slate-600 bg-slate-800/80 text-cyan-300")}>
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
-        {highlighted && (
-          <span className="rounded-full border border-cyan-300/30 bg-cyan-300/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-cyan-100">Rekomendasi</span>
-        )}
+        <div className="flex flex-wrap items-center justify-end gap-1.5">
+          {highlighted && <span className="rounded-full border border-cyan-300/30 bg-cyan-300/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-cyan-100">Rekomendasi</span>}
+          {promo && <span className="rounded-full bg-gradient-to-r from-amber-300 to-orange-300 px-3 py-1.5 text-[11px] font-black tracking-wide text-[#291706] shadow-[0_0_18px_rgba(251,191,36,.22)]">−{ASSESS_PROMO_PERCENT}%</span>}
+        </div>
       </div>
-      <h2 className="mt-5 text-xl font-bold leading-tight text-white">{plan.name}</h2>
+      <h2 className={"mt-5 text-xl font-bold leading-tight text-white " + (promo ? "sm:min-h-[3.25rem]" : "")}>{plan.name}</h2>
       <p className="mt-2 min-h-12 text-sm leading-6 text-slate-300">{plan.subtitle}</p>
       <div className="mt-5 border-b border-slate-700/70 pb-5">
         {plan.monthly === null ? (
           <p className="text-2xl font-bold tracking-tight text-white">Harga khusus</p>
         ) : (
           <>
-            <p className={"whitespace-nowrap text-[clamp(1.35rem,2.4vw,2.05rem)] font-extrabold leading-tight tracking-[-0.045em] tabular-nums " + (highlighted ? "text-cyan-200" : "text-white")}>{priceLabel(plan.monthly, billing)}</p>
+            {promo && <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1"><span className="text-xs font-semibold text-slate-400">Harga normal</span><s className="text-sm font-semibold tabular-nums text-slate-400 decoration-amber-300/80">{priceLabel(plan.regularMonthly ?? null, billing)}</s></div>}
+            <p className={"text-[clamp(1.35rem,2.25vw,2.05rem)] font-extrabold leading-tight tracking-[-0.045em] tabular-nums " + (promo ? "text-amber-200" : highlighted ? "text-cyan-200" : "text-white")}>{priceLabel(plan.monthly, billing)}</p>
             <p className="mt-1 text-sm text-slate-300">/ {billing === "annual" ? "tahun" : "bulan"}</p>
+            {promo && <p className="mt-2 text-xs font-semibold text-amber-200">Hemat {formatRupiah(billedPrice((plan.regularMonthly ?? 0) - (plan.monthly ?? 0), billing))} / {billing === "annual" ? "tahun" : "bulan"}</p>
             {billing === "annual" && (
               <p className="mt-2 text-xs leading-5 text-emerald-300">Hemat {formatRupiah(plan.monthly)} / tahun · efektif {formatRupiah(billedPrice(plan.monthly, "annual") / 12)} / bulan</p>
             )}
@@ -85,12 +92,12 @@ function PlanCard({ plan, scale, billing }: { plan: Plan; scale: string; billing
         ))}
       </ul>
       <a
-        className={"mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 py-3 text-center text-sm font-bold transition " + (highlighted ? "bg-cyan-300 text-[#071421] shadow-lg shadow-cyan-950/40 hover:bg-cyan-200" : "border border-slate-600 text-slate-100 hover:border-cyan-400 hover:bg-cyan-950/50") + " " + focus}
-        href={quoteUrl(plan.name, scale, billing, plan.monthly)}
+        className={"mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 py-3 text-center text-sm font-bold transition " + (promo ? "bg-gradient-to-r from-amber-300 to-orange-300 text-[#291706] shadow-lg shadow-amber-950/30 hover:from-amber-200 hover:to-orange-200" : highlighted ? "bg-cyan-300 text-[#071421] shadow-lg shadow-cyan-950/40 hover:bg-cyan-200" : "border border-slate-600 text-slate-100 hover:border-cyan-400 hover:bg-cyan-950/50") + " " + focus}
+        href={quoteUrl(plan.name, scale, billing, plan.monthly, plan.regularMonthly)}
         target="_blank"
         rel="noopener noreferrer"
       >
-        Minta Penawaran <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        {promo ? "Dapatkan Promo" : "Minta Penawaran"} <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </a>
     </article>
   );
@@ -100,13 +107,14 @@ function PriceTable({ product }: { product: Product }) {
   const heading = "px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-300";
   const cell = "whitespace-nowrap border-t border-slate-700/60 px-4 py-3 text-sm tabular-nums text-slate-200";
   const format = (n: number | null) => n === null ? "Custom" : formatRupiah(n);
+  const promoCell = (n: number | null) => n === null ? "Custom" : <><s className="block text-xs text-slate-400">{format(n)}</s><span className="mt-1 block font-bold text-amber-200">{format(assessPromoPrice(n))}</span></>;
   return (
     <details className="mt-6 rounded-2xl border border-slate-700/80 bg-[#0d192a]">
       <summary className={"cursor-pointer list-none px-5 py-4 text-sm font-semibold text-cyan-200 marker:content-none " + focus}>
         <span className="flex items-center justify-between gap-3">Lihat tarif lengkap semua skala institusi <span aria-hidden="true" className="text-xl font-normal">+</span></span>
       </summary>
       <div className="border-t border-slate-700/80 p-4">
-        <p className="mb-3 text-xs text-slate-400">Tarif langganan per bulan. Kolom implementasi adalah jasa awal terpisah, bukan biaya lisensi. Gunakan kalkulator untuk melihat pembayaran tahunan.</p>
+        <p className="mb-3 text-xs text-slate-400">{product === "campus" ? "Tarif langganan per bulan. Kolom implementasi adalah jasa awal terpisah, bukan biaya lisensi. Gunakan kalkulator untuk melihat pembayaran tahunan." : "Harga normal dicoret; tarif promo 50% per bulan untuk paket berharga tetap. Ketentuan akhir mengikuti penawaran resmi."}</p>
         <div className="overflow-x-auto rounded-lg border border-slate-700/70">
           {product === "campus" ? (
             <table className="w-full min-w-[810px] border-collapse">
@@ -130,7 +138,7 @@ function PriceTable({ product }: { product: Product }) {
               <thead className="bg-slate-800/75"><tr>{["Peserta aktif", "CBT", "OSCE", "Tutor", "Medical Assessment Suite"].map((name) => <th scope="col" className={heading} key={name}>{name}</th>)}</tr></thead>
               <tbody>
                 {assessTiers.map((tier) => <tr key={tier.label} className="hover:bg-slate-800/35">
-                  <th scope="row" className={cell + " text-left font-medium"}>{tier.label}</th><td className={cell}>{format(tier.cbt)}</td><td className={cell}>{format(tier.osce)}</td><td className={cell}>{format(tier.tutor)}</td><td className={cell + " font-semibold text-cyan-200"}>{format(tier.suite)}</td>
+                  <th scope="row" className={cell + " text-left font-medium"}>{tier.label}</th><td className={cell}>{promoCell(tier.cbt)}</td><td className={cell}>{promoCell(tier.osce)}</td><td className={cell}>{promoCell(tier.tutor)}</td><td className={cell}>{promoCell(tier.suite)}</td>
                 </tr>)}
               </tbody>
             </table>
@@ -150,15 +158,15 @@ const included = [
 
 const faqs = [
   ["Bagaimana harga langganan dihitung?", "Harga Campus Core didasarkan pada jumlah mahasiswa aktif institusi. Assess Suite menggunakan jumlah peserta aktif terdaftar. Data alumni dan historis tidak otomatis menambah tier; definisi akhir mengikuti kontrak."],
-  ["Bagaimana pembayaran tahunan?", "Pembayaran di muka untuk 12 bulan dikenakan tarif setara 11 bulan. Diskon tidak otomatis digabung dengan program khusus lainnya."],
+  ["Bagaimana pembayaran tahunan?", "Pembayaran di muka untuk 12 bulan dikenakan tarif setara 11 bulan. Pada simulasi promo Assess Suite, kalkulator memakai tarif promo sebagai dasar tarif tahunan. Ketentuan promosi final mengikuti penawaran resmi."],
   ["Apa yang termasuk dalam biaya implementasi?", "Penyiapan tenant, konfigurasi struktur dan akses, migrasi data standar, pelatihan admin, simulasi, UAT, dan pendampingan go-live sesuai scope. Biaya jasa ini terpisah dari langganan."],
   ["Apakah dapat memilih modul tertentu?", "Ya, kalkulator Campus Core menyediakan fondasi Campus SIAKAD dan add-on. Kebutuhan modul mandiri atau integrasi dengan SIAKAD pihak lain ditinjau melalui konsultasi teknis."],
   ["Apakah OSCE dan Tutor termasuk Campus Assess?", "OSCE Assess dan Tutor Assess merupakan layanan khusus Assess Suite, tidak otomatis termasuk Campus Assess reguler. Cakupan irisan fungsi asesmen ditentukan dalam penawaran agar tidak terjadi penagihan ganda."],
   ["Bagaimana dengan pajak, AI, dan ujian serentak?", "Estimasi belum termasuk pajak. Kuota penyimpanan, AI, kapasitas ujian serentak, integrasi eksternal, SLA premium dan infrastruktur khusus ditetapkan setelah validasi kebutuhan."],
 ];
 
-export function PricingExperience() {
-  const [product, setProduct] = useState<Product>("campus");
+export function PricingExperience({ initialProduct = "campus" }: { initialProduct?: Product }) {
+  const [product, setProduct] = useState<Product>(initialProduct);
   const [billing, setBilling] = useState<Billing>("monthly");
   const [campusIndex, setCampusIndex] = useState(0);
   const [assessIndex, setAssessIndex] = useState(0);
@@ -167,7 +175,8 @@ export function PricingExperience() {
   const assess = assessTiers[assessIndex];
   const scale = product === "campus" ? campus.label : assess.label;
   const sumCampus = campus.core === null ? null : campus.core + (campus.quality ?? 0) + (campus.office ?? 0) + (campus.assessment ?? 0);
-  const sumAssess = assess.cbt === null ? null : assess.cbt + (assess.osce ?? 0) + (assess.tutor ?? 0);
+  const sumAssess = assess.cbt === null ? null : (assessPromoPrice(assess.cbt) ?? 0) + (assessPromoPrice(assess.osce) ?? 0) + (assessPromoPrice(assess.tutor) ?? 0);
+  const assessSuitePromo = assessPromoPrice(assess.suite);
   const modular = campus.core === null ? null : campus.core + addOns.reduce((sum, key) => sum + (campus[key] ?? 0), 0);
 
   const campusPlans: Plan[] = [
@@ -177,10 +186,10 @@ export function PricingExperience() {
   ];
 
   const assessPlans: Plan[] = [
-    { name: "CBT Assess", subtitle: "Asesmen teori berbasis komputer.", icon: MonitorSmartphone, monthly: assess.cbt, features: ["Bank soal dan blueprint", "Impor soal Word berbasis AI", "Ujian dan monitoring", "Analisis butir dan laporan"] },
-    { name: "OSCE Assess", subtitle: "Asesmen keterampilan klinik.", icon: Stethoscope, monthly: assess.osce, features: ["Manajemen station dan sesi", "Rubrik penilaian digital", "Penugasan penguji", "Rekap penilaian OSCE"] },
-    { name: "Tutor Assess", subtitle: "Evaluasi tutorial dan PBL.", icon: UsersRound, monthly: assess.tutor, features: ["Rubrik penilaian terstruktur", "Kehadiran dan aktivitas tutorial", "Catatan dan evaluasi tutor", "Rekap penilaian kelompok"] },
-    { name: "Medical Assessment Suite", subtitle: "Paket asesmen pendidikan kesehatan yang lengkap.", icon: ClipboardCheck, monthly: assess.suite, highlight: true, savings: sumAssess !== null && assess.suite !== null ? sumAssess - assess.suite : 0, features: ["CBT Assess", "OSCE Assess", "Tutor Assess", "Satu paket berlangganan"] },
+    { name: "CBT Assess", subtitle: "Asesmen teori berbasis komputer.", icon: MonitorSmartphone, monthly: assessPromoPrice(assess.cbt), regularMonthly: assess.cbt, features: ["Bank soal dan blueprint", "Impor soal Word berbasis AI", "Ujian dan monitoring", "Analisis butir dan laporan"] },
+    { name: "OSCE Assess", subtitle: "Asesmen keterampilan klinik.", icon: Stethoscope, monthly: assessPromoPrice(assess.osce), regularMonthly: assess.osce, features: ["Manajemen station dan sesi", "Rubrik penilaian digital", "Penugasan penguji", "Rekap penilaian OSCE"] },
+    { name: "Tutor Assess", subtitle: "Evaluasi tutorial dan PBL.", icon: UsersRound, monthly: assessPromoPrice(assess.tutor), regularMonthly: assess.tutor, features: ["Rubrik penilaian terstruktur", "Kehadiran dan aktivitas tutorial", "Catatan dan evaluasi tutor", "Rekap penilaian kelompok"] },
+    { name: "Medical Assessment Suite", subtitle: "Paket asesmen pendidikan kesehatan yang lengkap.", icon: ClipboardCheck, monthly: assessSuitePromo, regularMonthly: assess.suite, highlight: true, savings: sumAssess !== null && assessSuitePromo !== null ? sumAssess - assessSuitePromo : 0, features: ["CBT Assess", "OSCE Assess", "Tutor Assess", "Satu paket berlangganan"] },
   ];
 
   const plans = product === "campus" ? campusPlans : assessPlans;
@@ -205,11 +214,29 @@ export function PricingExperience() {
             </p>
           </div>
 
+          <div className="relative isolate mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border border-amber-300/40 bg-gradient-to-br from-[#32223a] via-[#18253b] to-[#0c3a49] p-5 shadow-[0_12px_50px_rgba(251,191,36,.09)] sm:p-7">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{backgroundImage:"radial-gradient(ellipse at 5% 10%,rgba(251,191,36,.22),transparent 55%),linear-gradient(120deg,transparent 48%,rgba(255,255,255,.04) 48%,rgba(255,255,255,.04) 50%,transparent 50%)",backgroundSize:"auto,46px 46px"}} />
+            <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex min-w-0 items-center gap-4 sm:gap-6">
+                <div className="shrink-0 text-center">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-100">Hemat</p>
+                  <p className="bg-gradient-to-b from-amber-100 via-amber-300 to-orange-400 bg-clip-text text-5xl font-black leading-none tracking-[-0.08em] text-transparent sm:text-6xl">{ASSESS_PROMO_PERCENT}%</p>
+                </div>
+                <div className="border-l border-amber-200/25 pl-4 sm:pl-6">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-200">Promo Assess Suite</p>
+                  <h2 className="mt-1 text-lg font-black leading-tight text-white sm:text-2xl">Asesmen digital, separuh harga.</h2>
+                  <p className="mt-2 text-xs leading-5 text-slate-300 sm:text-sm">CBT, OSCE, Tutor, dan Medical Assessment Suite. Berlaku pada tarif langganan berharga tetap.</p>
+                </div>
+              </div>
+              <button type="button" onClick={() => setProduct("assess")} className={"inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-300 to-orange-300 px-5 text-sm font-black text-[#291706] shadow-lg hover:from-amber-200 hover:to-orange-200 " + focus}>Lihat Paket Promo <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
+            </div>
+          </div>
+
           <div className="mx-auto mt-9 max-w-4xl rounded-2xl border border-slate-700/80 bg-[#111d30]/95 p-3 shadow-2xl shadow-black/25 sm:p-5">
             <div role="group" aria-label="Pilih lini produk" className="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-700 bg-[#081322] p-1.5">
               {([["campus", "Campus Core", GraduationCap], ["assess", "Assess Suite", ClipboardCheck]] as const).map(([value, label, Icon]) => (
                 <button key={value} type="button" aria-pressed={product === value} onClick={() => setProduct(value)} className={"flex min-h-12 items-center justify-center gap-2 rounded-lg px-2 text-sm font-semibold transition sm:text-base " + (product === value ? "bg-cyan-300 text-[#082033] shadow-lg shadow-cyan-950/30" : "text-slate-300 hover:bg-slate-800") + " " + focus}>
-                  <Icon className="h-4 w-4 flex-none" aria-hidden="true" /> {label}
+                  <Icon className="h-4 w-4 flex-none" aria-hidden="true" /> {label}{value === "assess" && <span className="rounded-md bg-amber-300 px-1.5 py-0.5 text-[10px] font-black text-[#291706]">−50%</span>}
                 </button>
               ))}
             </div>
@@ -236,7 +263,7 @@ export function PricingExperience() {
           <div className={"mt-4 grid items-stretch gap-4 sm:gap-5 " + (product === "campus" ? "md:grid-cols-3" : "sm:grid-cols-2 xl:grid-cols-4")}>
             {plans.map((plan) => <PlanCard key={plan.name} plan={plan} scale={scale} billing={billing} />)}
           </div>
-          <p className="mt-5 text-center text-xs leading-5 text-slate-400">Harga estimasi belum termasuk pajak, jasa implementasi awal, pemakaian di luar batas paket, dan layanan khusus.</p>
+          <p className="mt-5 text-center text-xs leading-5 text-slate-400">Harga estimasi belum termasuk pajak, jasa implementasi awal, pemakaian di luar batas paket, dan layanan khusus. {product === "assess" && "Durasi dan syarat promo dikonfirmasi melalui penawaran resmi."}</p>
           <PriceTable product={product} />
         </div>
       </section>

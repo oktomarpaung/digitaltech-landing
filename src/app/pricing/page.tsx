@@ -9,11 +9,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://digitaltechsolusi.com/pricing" },
 };
 
-export default function PricingPage() {
+export default async function PricingPage({ searchParams }: { searchParams: Promise<{ product?: string | string[] }> }) {
+  const initialProduct = (await searchParams).product === "assess" ? "assess" : "campus";
   return (
     <div className="min-h-screen bg-[#07101e]">
       <ProductPageHeader current="pricing" />
-      <PricingExperience />
+      <PricingExperience initialProduct={initialProduct} />
       <ProductPageFooter />
     </div>
   );

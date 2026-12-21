@@ -38,6 +38,12 @@ export const assessTiers: readonly AssessTier[] = [
   { label: "Lebih dari 2.000 peserta aktif", cbt: null, osce: null, tutor: null, suite: null },
 ];
 
+export const ASSESS_PROMO_PERCENT = 50;
+
+export function assessPromoPrice(normal: number | null): number | null {
+  return normal === null ? null : Math.round(normal * (100 - ASSESS_PROMO_PERCENT) / 100);
+}
+
 export const campusAddOns: readonly { key: CampusAddOn; name: string; note: string }[] = [
   { key: "quality", name: "Campus Quality / SPMI", note: "Penjaminan mutu internal, standar, PPEPP, AMI, dan eviden." },
   { key: "office", name: "Campus Office / E-Office", note: "Persuratan, disposisi, approval, dan arsip digital." },
@@ -56,7 +62,7 @@ export function priceLabel(monthly: number | null, billing: Billing) {
   return monthly === null ? "Penawaran khusus" : formatRupiah(billedPrice(monthly, billing));
 }
 
-export function quoteUrl(plan: string, scale: string, billing: Billing, monthly: number | null) {
+export function quoteUrl(plan: string, scale: string, billing: Billing, monthly: number | null, regularMonthly?: number | null) {
   const period = billing === "annual" ? "Tahunan (12 bulan, bayar 11)" : "Bulanan";
   const estimate = monthly === null ? "Penawaran khusus" : priceLabel(monthly, billing) + (billing === "annual" ? " / tahun" : " / bulan");
   const message = [
@@ -65,6 +71,7 @@ export function quoteUrl(plan: string, scale: string, billing: Billing, monthly:
     "Skala: " + scale,
     "Pembayaran: " + period,
     "Estimasi draft: " + estimate,
+    ...(regularMonthly != null && monthly != null ? ["Promo Assess Suite " + ASSESS_PROMO_PERCENT + "% dari tarif normal " + priceLabel(regularMonthly, billing) + "; mohon konfirmasi ketentuan promo."] : []),
     "Mohon informasi cakupan, implementasi, kapasitas, dan jadwal demo.",
   ].join("\n");
   return "https://wa.me/628139788650?text=" + encodeURIComponent(message);
