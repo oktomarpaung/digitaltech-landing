@@ -16,7 +16,6 @@ import {
   Network,
   School,
   ShieldCheck,
-  Sparkles,
   UserRoundCheck,
   UsersRound,
 } from "lucide-react";
@@ -93,9 +92,9 @@ export default function CampusCorePage() {
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_78%_25%,rgba(6,182,212,0.13),transparent_30%)]" />
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-24">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-white px-3 py-1.5 text-xs font-semibold tracking-wide text-cyan-800 shadow-sm">
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
-                4 MODUL SIAP IMPLEMENTASI
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold tracking-wide text-emerald-800">
+                <BadgeCheck className="h-4 w-4" aria-hidden="true" />
+                SIAP IMPLEMENTASI
               </span>
               <p className="mt-7 text-sm font-semibold uppercase tracking-[0.18em] text-cyan-700">Campus Core</p>
               <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-[1.08] text-slate-950 sm:text-5xl lg:text-6xl">
@@ -130,7 +129,7 @@ export default function CampusCorePage() {
                     <p className="text-xs font-semibold uppercase tracking-[0.15em] text-cyan-700">4 Modul Inti</p>
                     <p className="mt-1 text-sm font-semibold text-slate-950">Campus Core</p>
                   </div>
-                  <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-800">Siap (skenario)</span>
+                  <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-800">Siap implementasi</span>
                 </div>
                 <div className="mt-5 grid grid-cols-2 gap-3">
                   {readyModules.map(({ key, label, name, icon: Icon }) => (
@@ -195,7 +194,7 @@ export default function CampusCorePage() {
           <ProductSectionHeading
             eyebrow="Modul Campus Core"
             title="Mulai dari Empat Modul Inti"
-            description="Dalam skenario preview ini, empat modul menjadi pilihan awal implementasi. Modul lain tetap berada dalam roadmap pengembangan."
+            description="Empat modul inti menjadi pilihan implementasi. Modul lain berada dalam roadmap pengembangan."
           />
           <div className="mx-auto mt-10 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {readyModules.map(({ key, name, label, detail, icon: Icon }) => (
@@ -204,7 +203,7 @@ export default function CampusCorePage() {
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800">Siap (skenario)</span>
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800">Siap implementasi</span>
                 </div>
                 <h3 className="mt-5 text-lg font-semibold text-slate-950">{label}</h3>
                 <p className="mt-1 text-xs font-semibold text-cyan-700">{name}</p>

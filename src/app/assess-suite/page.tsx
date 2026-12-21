@@ -98,7 +98,7 @@ export default function AssessSuitePage() {
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold tracking-wide text-emerald-800">
                 <Check className="h-4 w-4" aria-hidden="true" />
-                AVAILABLE NOW
+                SIAP IMPLEMENTASI
               </span>
               <p className="mt-7 text-sm font-semibold uppercase tracking-[0.18em] text-cyan-700">DigitalTech Assess Suite</p>
               <h1 className="mt-3 text-4xl font-semibold leading-[1.08] text-slate-950 sm:text-5xl lg:text-6xl">
@@ -307,7 +307,7 @@ export default function AssessSuitePage() {
           <div className="mx-auto max-w-6xl rounded-3xl bg-slate-950 px-6 py-12 text-white shadow-2xl shadow-slate-300 sm:px-10 lg:px-14">
             <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Assess Suite — Available Now</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Assess Suite — Siap Implementasi</p>
                 <h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">Siapkan Asesmen Digital Institusi Anda</h2>
                 <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-300">
                   Diskusikan kombinasi CBT Assess, OSCE Assess, dan Tutor Assess serta skema implementasi yang sesuai.

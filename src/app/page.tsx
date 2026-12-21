@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { BrandLogo, WhatsAppIcon } from "@/components/brand";
 import { campusTiers, assessTiers, priceLabel } from "@/lib/pricing-preview";
-import { campusCoreScenarioModules, readyCampusModules, roadmapCampusModules } from "@/lib/campus-core-marketing-preview";
+import { readyCampusModules, roadmapCampusModules } from "@/lib/campus-core-marketing-preview";
 import {
   ArrowRight,
   BarChart3,
@@ -114,8 +114,8 @@ const ecosystems: EcosystemCard[] = [
     subheading: "Integrated University Platform",
     description:
       "Empat modul inti untuk memulai digitalisasi institusi: penjaminan mutu, akademik, administrasi, dan asesmen. Modul lainnya dikembangkan secara bertahap.",
-    modules: campusCoreScenarioModules.map((module) => module.name),
-    badge: "4 MODUL SIAP IMPLEMENTASI",
+    modules: readyCampusModules.map((module) => module.name),
+    badge: "SIAP IMPLEMENTASI",
     cta: "Jelajahi Campus Core",
     href: "/campus-core",
     icon: GraduationCap,
@@ -128,7 +128,7 @@ const ecosystems: EcosystemCard[] = [
     description:
       "Platform asesmen digital untuk membantu institusi menjalankan evaluasi akademik secara lebih terstruktur, efisien, dan terdokumentasi.",
     modules: ["CBT Assess", "OSCE Assess", "Tutor Assess"],
-    badge: "AVAILABLE NOW",
+    badge: "SIAP IMPLEMENTASI",
     cta: "Jelajahi Assess Suite",
     href: "/assess-suite",
     icon: ClipboardCheck,
@@ -289,8 +289,8 @@ const companyHighlights = [
   ["Legal entity", "PT DigitalTech Solusi Nusantara"],
   ["Fokus", "Education Technology Company"],
   ["Ekosistem", "Campus Core dan DigitalTech Assess Suite"],
-  ["Status Campus Core", "4 modul siap implementasi (skenario preview)"],
-  ["Assess Suite", "Available Now"],
+  ["Campus Core", "4 modul inti siap implementasi"],
+  ["Assess Suite", "3 produk siap implementasi"],
   ["Kontak resmi", `WhatsApp: 0813-9788-650 | Email: ${officialEmail}`],
 ];
 
@@ -300,7 +300,7 @@ const interestOptions = [
   "Campus SIAKAD",
   "Campus Office / E-Office",
   "Campus Assess / Assessment",
-  "Campus Core Early Access",
+  "Campus Core — Minat Modul Roadmap",
   "DigitalTech Assess Suite",
   "CBT Assess",
   "OSCE Assess",
@@ -341,84 +341,57 @@ function SectionHeader({
 
 function HeroMockup() {
   return (
-    <motion.div
-      initial="hidden"
-      animate="visible"
-      transition={{ duration: 0.65, ease: "easeOut", delay: 0.1 }}
-      variants={fadeUp}
-      className="relative min-w-0"
-    >
-      <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-r from-cyan-200/50 via-blue-200/35 to-violet-200/40 blur-3xl" />
-      <div className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/85 p-4 shadow-2xl shadow-cyan-100/70 backdrop-blur-xl sm:p-5">
-        <div className="flex items-center justify-between border-b border-slate-200/80 pb-4">
-          <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-red-400" />
-            <span className="h-3 w-3 rounded-full bg-yellow-400" />
-            <span className="h-3 w-3 rounded-full bg-green-400" />
+    <motion.div initial="hidden" animate="visible" transition={{ duration: 0.65, ease: "easeOut", delay: 0.1 }} variants={fadeUp} className="relative min-w-0">
+      <div aria-hidden="true" className="absolute -inset-5 rounded-[2rem] bg-gradient-to-r from-cyan-300/35 via-blue-300/35 to-violet-300/30 blur-3xl" />
+      <div className="relative isolate overflow-hidden rounded-[2rem] border border-cyan-900/60 bg-[#081322] p-4 shadow-[0_24px_80px_rgba(8,47,73,0.24)] sm:p-5">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ backgroundImage: "radial-gradient(ellipse at 0% 0%,rgba(34,211,238,0.18),transparent 55%),radial-gradient(ellipse at 100% 0%,rgba(139,92,246,0.15),transparent 55%),linear-gradient(rgba(148,163,184,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.045) 1px,transparent 1px)", backgroundSize: "auto,auto,32px 32px,32px 32px" }} />
+        <div className="flex items-center justify-between gap-3 border-b border-slate-700/80 pb-4">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">DigitalTech Ecosystem</p>
+            <p className="mt-1 text-base font-bold text-white sm:text-lg">2 Platform · 7 Solusi Digital</p>
           </div>
-          <span className="rounded-full border border-cyan-100 bg-cyan-50 px-3 py-1 text-xs font-black uppercase tracking-wide text-cyan-700">
-            Contoh Peta Ekosistem
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-300/10 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wide text-emerald-200">
+            <Check className="h-3.5 w-3.5" aria-hidden="true" /> Siap
           </span>
         </div>
-
-        <div className="mt-5 grid gap-4 lg:grid-cols-[0.88fr_1.12fr]">
-          <div className="rounded-3xl border border-slate-200 bg-slate-950 p-5 text-white">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">Campus Core</p>
-            <h3 className="mt-3 text-2xl font-black leading-tight">Integrated University Platform</h3>
-            <p className="mt-4 text-sm leading-6 text-slate-300">
-              Mulai implementasi dari empat modul inti, sesuai kebutuhan institusi.
-            </p>
-            <div className="mt-5 grid gap-2">
-              {readyCampusModules.map((module) => {
-                const Icon = campusModuleIcons[module.key];
-                return (
-                  <div key={module.key} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/10 px-3 py-3">
-                    <Icon className="h-5 w-5 flex-none text-cyan-300" aria-hidden="true" />
-                    <span className="min-w-0 flex-1 text-sm font-semibold">{module.label}</span>
-                    <Check className="h-4 w-4 flex-none text-emerald-300" aria-label="Siap implementasi dalam skenario" />
-                  </div>
-                );
-              })}
-            </div>
-            <p className="mt-3 text-xs leading-5 text-emerald-300">4 modul siap implementasi · skenario preview</p>
-          </div>
-
-          <div className="grid gap-4">
-            <div className="rounded-3xl border border-cyan-100 bg-gradient-to-br from-cyan-50 to-white p-5">
-              <p className="text-xs font-black uppercase tracking-wide text-cyan-700">Assess Suite</p>
-              <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                {assessProducts.map((product) => {
-                  const Icon = product.icon;
-
-                  return (
-                    <div key={product.id} className="rounded-2xl border border-white bg-white/85 p-4 shadow-sm">
-                      <Icon className="h-5 w-5 text-cyan-600" />
-                      <p className="mt-3 text-sm font-black text-slate-950">{product.name}</p>
-                      <p className="mt-1 text-xs font-semibold text-slate-500">Available Now</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="rounded-3xl border border-slate-200 bg-white p-5">
-              <div className="flex items-center justify-between gap-4">
-                <div>
-                  <p className="text-xs font-black uppercase tracking-wide text-slate-500">Visi Integrasi Ekosistem</p>
-                  <p className="mt-1 text-lg font-black text-slate-950">Satu data, banyak proses</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {ecosystems.map((ecosystem) => {
+            const Icon = ecosystem.icon;
+            const isCampus = ecosystem.id === "campus-core";
+            const entries = isCampus
+              ? readyCampusModules.map((module) => ({ key: module.key, label: module.label, icon: campusModuleIcons[module.key] }))
+              : assessProducts.map((product) => ({ key: product.id, label: product.name, icon: product.icon }));
+            return (
+              <div key={ecosystem.id} className={"flex min-w-0 flex-col rounded-2xl border bg-[#111F31]/95 p-4 " + (isCampus ? "border-cyan-400/35" : "border-violet-400/35")}>
+                <div className="flex items-center gap-2">
+                  <span className={"flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br text-white " + ecosystem.accent}>
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-base font-black tracking-tight text-white">{ecosystem.name}</h3>
                 </div>
-                <TabletSmartphone className="h-10 w-10 text-cyan-600" />
+                <p className="mt-2 min-h-8 text-[11px] leading-4 text-slate-300">{ecosystem.subheading}</p>
+                <div className="mt-3 flex flex-1 flex-col gap-2">
+                  {entries.map(({ key, label, icon: ModuleIcon }) => (
+                    <div key={key} className="flex min-h-11 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.045] px-2.5 py-2.5">
+                      <ModuleIcon className={"h-4 w-4 flex-none " + (isCampus ? "text-cyan-300" : "text-violet-300")} aria-hidden="true" />
+                      <span className="min-w-0 flex-1 text-xs font-semibold leading-5 text-slate-100">{label}</span>
+                      <Check className="h-4 w-4 flex-none text-emerald-300" aria-label="Siap implementasi" />
+                    </div>
+                  ))}
+                </div>
+                <a href={ecosystem.href} className="mt-4 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-600/80 bg-white/[0.035] px-2 text-xs font-bold text-slate-100 transition hover:border-cyan-400 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
+                  Jelajahi {ecosystem.name} <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </a>
               </div>
-              <div className="mt-5 grid gap-2">
-                {["PMB ke Student Master", "LMS ke Assessment", "Nilai ke KHS", "Layanan ke E-Office"].map((item) => (
-                  <div key={item} className="flex items-center gap-3 rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold text-slate-700">
-                    <ArrowRight className="h-4 w-4 text-cyan-600" aria-hidden="true" />
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </div>
+            );
+          })}
+        </div>
+        <div className="mt-4 rounded-xl border border-slate-700/80 bg-[#101F30] p-3.5">
+          <div className="flex items-center gap-2">
+            <TabletSmartphone className="h-4 w-4 flex-none text-cyan-300" aria-hidden="true" />
+            <p className="text-xs font-bold text-slate-100">Visi integrasi Campus Core</p>
           </div>
+          <p className="mt-1.5 text-[11px] leading-5 text-slate-300">PMB ke Student Master · LMS ke Assessment · Nilai ke KHS · Layanan ke E-Office</p>
         </div>
       </div>
     </motion.div>
@@ -573,7 +546,7 @@ export default function Home() {
           <motion.div initial="hidden" animate="visible" transition={{ duration: 0.65, ease: "easeOut" }} variants={fadeUp}>
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-cyan-200 bg-white px-4 py-2 text-xs font-black uppercase tracking-wide text-cyan-700 shadow-sm">
               <Sparkles className="h-4 w-4" />
-              Campus Core — 4 Modul Siap Implementasi
+              Campus Core + Assess Suite · Siap Implementasi
             </div>
 
             <p className="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-slate-500">PT DigitalTech Solusi Nusantara</p>
@@ -585,15 +558,16 @@ export default function Home() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-              DigitalTech membantu perguruan tinggi menata penjaminan mutu, akademik, administrasi, dan asesmen dalam satu ekosistem Campus Core, dilengkapi DigitalTech Assess Suite.
+              Dua platform DigitalTech untuk transformasi pendidikan: Campus Core untuk pengelolaan kampus dan Assess Suite untuk asesmen digital. Pilih solusi yang sesuai dengan institusi Anda.
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-2">
-              {readyCampusModules.map((module) => (
-                <span key={module.key} className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800">
-                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                  {module.label}
-                </span>
+            <div className="mt-6 grid gap-2 sm:grid-cols-2">
+              {ecosystems.map((ecosystem) => (
+                <a key={ecosystem.id} href={ecosystem.href} className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-white/90 px-3 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+                  <Check className="h-4 w-4 flex-none text-emerald-600" aria-hidden="true" />
+                  {ecosystem.name}
+                  <span className="ml-auto whitespace-nowrap text-xs text-emerald-700">{ecosystem.modules.length} solusi</span>
+                </a>
               ))}
             </div>
 
@@ -622,8 +596,8 @@ export default function Home() {
         <div className="mx-auto max-w-7xl">
           <SectionHeader
             eyebrow="Produk DigitalTech"
-            title="Dua Ekosistem. Satu Visi DigitalTech."
-            description="Pilih Campus Core untuk pengelolaan kampus atau Assess Suite untuk kebutuhan asesmen digital tanpa harus mengadopsi seluruh ekosistem sekaligus."
+            title="Satu Ekosistem. Dua Platform. Tujuh Solusi."
+            description="Campus Core dan Assess Suite adalah dua lini produk DigitalTech. Pilih pengelolaan kampus, asesmen digital, atau keduanya sesuai kebutuhan institusi."
           />
 
           <div className="grid gap-6 lg:grid-cols-2">
@@ -639,54 +613,37 @@ export default function Home() {
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ delay: index * 0.08, duration: 0.55, ease: "easeOut" }}
                   variants={fadeUp}
-                  className="scroll-mt-36 overflow-hidden rounded-[2rem] border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-cyan-50/70 p-6 shadow-xl shadow-slate-200/70 sm:p-8"
+                  className="flex h-full min-w-0 scroll-mt-36 flex-col overflow-hidden rounded-[2rem] border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-cyan-50/70 p-6 shadow-xl shadow-slate-200/70 sm:p-8"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${ecosystem.accent} text-white shadow-lg shadow-cyan-100`}>
                       <Icon className="h-7 w-7" />
                     </div>
-                    <span className="rounded-full border border-cyan-200 bg-white px-3 py-1.5 text-xs font-black uppercase tracking-wide text-cyan-700">
-                      {ecosystem.badge}
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-black tracking-wide text-emerald-800">
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" /> {ecosystem.badge}
                     </span>
                   </div>
                   <h2 className="mt-7 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">{ecosystem.name}</h2>
                   <p className="mt-2 text-sm font-black uppercase tracking-[0.16em] text-slate-500">{ecosystem.subheading}</p>
                   <p className="mt-5 text-lg leading-8 text-slate-600">{ecosystem.description}</p>
-                  {ecosystem.id === "campus-core" ? (
-                    <div className="mt-7">
-                      <p className="text-xs font-bold uppercase tracking-wide text-emerald-700">Siap implementasi · skenario preview</p>
-                      <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                        {readyCampusModules.map((module) => {
-                          const ModuleIcon = campusModuleIcons[module.key];
-                          return (
-                            <div key={module.key} className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
-                              <div className="flex items-center justify-between gap-2">
-                                <ModuleIcon className="h-5 w-5 text-cyan-700" aria-hidden="true" />
-                                <Check className="h-4 w-4 text-emerald-600" aria-label="Siap implementasi dalam skenario" />
-                              </div>
-                              <p className="mt-2 font-bold text-slate-950">{module.label}</p>
-                              <p className="mt-1 text-xs leading-5 text-slate-600">{module.detail}</p>
-                            </div>
-                          );
-                        })}
-                      </div>
-                      <p className="mt-5 text-xs font-bold uppercase tracking-wide text-slate-500">Roadmap pengembangan</p>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {roadmapCampusModules.map((module) => (
-                          <span key={module.key} className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600">{module.label}</span>
-                        ))}
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                      {ecosystem.modules.map((module) => (
-                        <div key={module} className="flex items-center gap-3 rounded-2xl border border-white bg-white/85 px-4 py-3 text-sm font-black text-slate-700 shadow-sm">
-                          <Check className="h-4 w-4 flex-none text-cyan-600" />
-                          {module}
+                  <div className="mt-7 flex-1">
+                    <p className="text-xs font-bold uppercase tracking-wide text-slate-500">{ecosystem.id === "campus-core" ? "4 modul inti" : "3 produk asesmen"}</p>
+                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                      {(ecosystem.id === "campus-core"
+                        ? readyCampusModules.map((module) => ({ key: module.key, label: module.label, detail: module.detail, icon: campusModuleIcons[module.key] }))
+                        : assessProducts.map((product) => ({ key: product.id, label: product.name, detail: product.description, icon: product.icon }))
+                      ).map(({ key, label, detail, icon: ModuleIcon }) => (
+                        <div key={key} className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
+                          <div className="flex items-center justify-between gap-2">
+                            <ModuleIcon className={"h-5 w-5 " + (ecosystem.id === "campus-core" ? "text-cyan-700" : "text-violet-700")} aria-hidden="true" />
+                            <Check className="h-4 w-4 text-emerald-600" aria-label="Siap implementasi" />
+                          </div>
+                          <p className="mt-2 font-bold text-slate-950">{label}</p>
+                          <p className="mt-1 text-xs leading-5 text-slate-600">{detail}</p>
                         </div>
                       ))}
                     </div>
-                  )}
+                  </div>
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <a
                       href={ecosystem.href}
@@ -705,6 +662,17 @@ export default function Home() {
                 </motion.article>
               );
             })}
+          </div>
+          <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-slate-50 px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-bold text-slate-900">Roadmap Campus Core</p>
+              <p className="mt-1 text-xs text-slate-500">Modul pengembangan berikutnya</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {roadmapCampusModules.map((module) => (
+                <span key={module.key} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600">{module.label}</span>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -806,12 +774,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="assess-suite" className="scroll-mt-36 bg-white px-5 py-20 sm:px-6 xl:scroll-mt-24 lg:px-8">
+      <section id="demo-assess" className="scroll-mt-36 bg-white px-5 py-20 sm:px-6 xl:scroll-mt-24 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <SectionHeader
-            eyebrow="Assess Suite — Available Now"
-            title="Digital Assessment Platform yang Sudah Siap Digunakan"
-            description="DigitalTech Assess Suite tetap menjadi kekuatan existing untuk CBT Assess, OSCE Assess, dan Tutor Assess."
+            eyebrow="Demo Assess Suite"
+            title="Lihat Produk Asesmen Digital Secara Langsung"
+            description="Jelajahi tampilan dan workflow CBT Assess, OSCE Assess, dan Tutor Assess."
           />
 
           <div className="grid gap-6 lg:grid-cols-3">
@@ -953,8 +921,7 @@ export default function Home() {
               administrasi, dan evaluasi secara lebih terhubung.
             </p>
             <p className="mt-4 leading-8 text-slate-600">
-              Dalam skenario ini, Campus Core memulai implementasi dengan SPMI, SIAKAD, E-Office, dan Assessment.
-              DigitalTech Assess Suite tetap tersedia untuk kebutuhan CBT, OSCE, dan penilaian tutorial/PBL.
+              Campus Core mencakup SPMI, SIAKAD, E-Office, dan Assessment; DigitalTech Assess Suite mencakup CBT, OSCE, dan penilaian tutorial/PBL. Kedua lini produk dapat dipilih sesuai kebutuhan institusi.
             </p>
           </motion.div>
 
