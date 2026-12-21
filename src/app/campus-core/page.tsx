@@ -310,12 +310,6 @@ export default function CampusCorePage() {
                 <Link href="/#demo" className="inline-flex h-12 items-center justify-center rounded-xl bg-cyan-400 px-5 text-sm font-semibold text-slate-950 hover:bg-cyan-300">
                   Jadwalkan Demo
                 </Link>
-                <Link href="/suara-kampus#survey" className="inline-flex h-12 items-center justify-center rounded-xl border border-white/25 px-5 text-sm font-semibold text-white hover:bg-white/10">
-                  Daftar minat modul berikutnya
-                </Link>
-                <Link href="/suara-kampus" className="inline-flex h-12 items-center justify-center rounded-xl border border-white/25 px-5 text-sm font-semibold text-white hover:bg-white/10">
-                  Suara Kampus 2026
-                </Link>
               </div>
             </div>
           </div>

@@ -78,7 +78,7 @@ const osceDemoUrl = "https://osce.digitaltechsolusi.com";
 const tutorDemoUrl = "https://tutor.digitaltechsolusi.com";
 const campusCoreLoginUrl = "https://campuscore.digitaltechsolusi.com/";
 const whatsappUrl = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(
-  "Halo PT DigitalTech Solusi Nusantara, saya ingin berdiskusi mengenai Campus Core, Assess Suite, atau Suara Kampus Digital 2026."
+  "Halo PT DigitalTech Solusi Nusantara, saya ingin berdiskusi mengenai Campus Core atau Assess Suite."
 )}`;
 
 const navItems: NavItem[] = [
@@ -86,7 +86,6 @@ const navItems: NavItem[] = [
   { label: "Campus Core", href: "#campus-core" },
   { label: "Assess Suite", href: "#assess-suite" },
   { label: "Harga", href: "/pricing" },
-  { label: "Insights", href: "/suara-kampus" },
   { label: "Tentang Kami", href: "#tentang" },
 ];
 
@@ -95,7 +94,6 @@ const mobileQuickNavItems: NavItem[] = [
   { label: "Campus", href: "#campus-core" },
   { label: "Assess", href: "#assess-suite" },
   { label: "Harga", href: "/pricing" },
-  { label: "Insights", href: "/suara-kampus" },
 ];
 
 const campusModuleIcons = {
@@ -181,28 +179,6 @@ const serviceJourney = [
   "E-Office",
   "Verifikasi & Approval",
   "Dokumen Resmi",
-];
-
-const suaraKampusAudiences = [
-  "Pimpinan Perguruan Tinggi",
-  "Dekan & Kaprodi",
-  "BAAK / Administrasi Akademik",
-  "Unit Teknologi Informasi",
-  "LPM / Penjaminan Mutu",
-  "PMB",
-  "Keuangan",
-  "Dosen",
-  "Tenaga Kependidikan",
-  "Mahasiswa",
-];
-
-const suaraKampusTopics = [
-  "sistem digital yang digunakan saat ini",
-  "pekerjaan yang masih dilakukan manual",
-  "masalah integrasi antar aplikasi",
-  "kebutuhan SIAKAD, LMS, assessment, dan E-Office",
-  "pengalaman menggunakan platform/vendor saat ini",
-  "platform kampus yang sebenarnya dibutuhkan",
 ];
 
 const assessProducts: AssessProduct[] = [
@@ -329,7 +305,6 @@ const interestOptions = [
   "CBT Assess",
   "OSCE Assess",
   "Tutor Assess",
-  "Suara Kampus Digital 2026",
 ];
 
 const fadeUp = {
@@ -535,12 +510,6 @@ export default function Home() {
               className="rounded-lg px-3 py-3 text-sm font-bold 2xl:px-5 text-slate-700 transition hover:bg-slate-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100"
             >
               Login
-            </a>
-            <a
-              href="/suara-kampus"
-              className="rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-3 text-sm font-bold 2xl:px-5 text-cyan-800 shadow-sm transition hover:bg-cyan-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100"
-            >
-              Suara Kampus 2026
             </a>
             <a
               href="#demo"
@@ -837,77 +806,6 @@ export default function Home() {
               Data tidak seharusnya dibuat ulang hanya karena proses berpindah modul.
             </p>
           </div>
-        </div>
-      </section>
-
-      <section id="suara-kampus" className="scroll-mt-36 border-y border-slate-200 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 px-5 py-20 text-white sm:px-6 xl:scroll-mt-24 lg:px-8">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.55, ease: "easeOut" }}
-            variants={fadeUp}
-          >
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">Suara Kampus Digital 2026</p>
-            <h2 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">
-              Kami Tidak Ingin Membangun Campus Core Berdasarkan Asumsi
-            </h2>
-            <p className="mt-5 text-lg leading-8 text-slate-300">
-              Pengalaman orang-orang yang menjalankan perguruan tinggi setiap hari membantu kami menyempurnakan modul Campus Core dan menentukan prioritas pengembangan berikutnya.
-            </p>
-            <div className="mt-6 rounded-3xl border border-cyan-300/30 bg-white/10 p-5 backdrop-blur">
-              <p className="font-black text-cyan-100">
-                Anda tidak perlu menjadi pelanggan DigitalTech. Kami tetap ingin mendengar pengalaman Anda.
-              </p>
-            </div>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="/suara-kampus"
-                className="inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-white px-6 font-black text-slate-950 shadow-lg shadow-cyan-900/30 transition hover:-translate-y-0.5 hover:bg-cyan-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-200"
-              >
-                Bagikan Pengalaman Kampus Anda
-                <ArrowRight className="h-5 w-5" />
-              </a>
-              <a
-                href="#produk"
-                className="inline-flex h-14 items-center justify-center rounded-2xl border border-white/20 px-6 font-black text-white transition hover:bg-white/10 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-200"
-              >
-                Lihat Ekosistem DigitalTech
-              </a>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.22 }}
-            transition={{ duration: 0.55, ease: "easeOut" }}
-            variants={fadeUp}
-            className="grid gap-5"
-          >
-            <div className="rounded-3xl border border-white/10 bg-white/10 p-5 backdrop-blur">
-              <p className="text-sm font-black uppercase tracking-wide text-cyan-200">Kami ingin mendengar dari</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {suaraKampusAudiences.map((audience) => (
-                  <span key={audience} className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-bold text-slate-100">
-                    {audience}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="rounded-3xl border border-white/10 bg-white/10 p-5 backdrop-blur">
-              <p className="text-sm font-black uppercase tracking-wide text-cyan-200">Topik yang ingin dipahami</p>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {suaraKampusTopics.map((topic) => (
-                  <div key={topic} className="flex items-start gap-3 rounded-2xl bg-white/10 px-4 py-3 text-sm font-semibold leading-6 text-slate-100">
-                    <Check className="mt-0.5 h-4 w-4 flex-none text-cyan-300" />
-                    {topic}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
         </div>
       </section>
 

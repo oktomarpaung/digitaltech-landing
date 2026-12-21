@@ -7,7 +7,6 @@ const navigation = [
   { label: "Campus Core", mobileLabel: "Campus", href: "/campus-core" },
   { label: "Assess Suite", mobileLabel: "Assess", href: "/assess-suite" },
   { label: "Harga", mobileLabel: "Harga", href: "/pricing" },
-  { label: "Suara Kampus", mobileLabel: "Insights", href: "/suara-kampus" },
 ] as const;
 
 type ProductPage = "campus-core" | "assess-suite" | "pricing";
@@ -53,7 +52,7 @@ export function ProductPageHeader({ current }: { current: ProductPage }) {
         className="overflow-x-auto border-t border-slate-100 px-3 py-2 lg:hidden"
         aria-label="Navigasi produk mobile"
       >
-        <div className="mx-auto grid max-w-2xl grid-cols-5 items-center gap-1">
+        <div className="mx-auto grid max-w-2xl grid-cols-4 items-center gap-1">
           {navigation.map((item) => {
             const isActive = item.href === `/${current}`;
 
@@ -99,9 +98,6 @@ export function ProductPageFooter() {
             </Link>
             <Link className="hover:text-cyan-700" href="/pricing">
               Harga & Paket
-            </Link>
-            <Link className="hover:text-cyan-700" href="/suara-kampus">
-              Suara Kampus 2026
             </Link>
           </div>
         </div>
