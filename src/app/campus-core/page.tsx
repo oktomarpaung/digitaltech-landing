@@ -30,7 +30,7 @@ import {
 export const metadata: Metadata = {
   title: "Campus Core | Integrated University Platform | DigitalTech",
   description:
-    "Preview skenario Campus Core: platform perguruan tinggi dengan empat modul yang diasumsikan siap implementasi — E-Office, SPMI, SIAKAD, dan Assessment.",
+    "Preview konsep Campus Core: platform perguruan tinggi dengan empat modul inti — E-Office, SPMI, SIAKAD, dan Assessment.",
   alternates: { canonical: "https://digitaltechsolusi.com/campus-core" },
   openGraph: {
     title: "Campus Core | Integrated University Platform",
@@ -93,13 +93,8 @@ export default function CampusCorePage() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{backgroundImage:"radial-gradient(ellipse at 78% 28%,rgba(8,145,178,.23),transparent 50%),radial-gradient(ellipse at 95% 90%,rgba(99,102,241,.2),transparent 48%),radial-gradient(ellipse at 0% 10%,rgba(30,64,175,.14),transparent 40%),linear-gradient(rgba(117,180,211,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(117,180,211,.045) 1px,transparent 1px)",backgroundSize:"auto,auto,auto,56px 56px,56px 56px"}} />
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-14 sm:px-6 sm:py-20 lg:grid-cols-[0.90fr_1.10fr] lg:gap-12 lg:px-8 lg:py-24">
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-3 py-1.5 text-xs font-bold tracking-wide text-emerald-200">
-                  <BadgeCheck className="h-4 w-4" aria-hidden="true" /> SIAP IMPLEMENTASI
-                </span>
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">4 Modul Inti</span>
-              </div>
-              <p className="mt-8 text-sm font-bold uppercase tracking-[0.22em] text-cyan-300">Campus Core</p>
+              <p className="text-sm font-bold uppercase tracking-[0.22em] text-cyan-300">Campus Core</p>
+              <p className="mt-2 text-sm font-medium text-slate-300">Integrated University Platform</p>
               <h1 className="mt-3 max-w-2xl text-4xl font-black leading-[1.07] tracking-[-0.045em] text-white sm:text-5xl lg:text-[clamp(2.75rem,4.4vw,4.5rem)]">
                 Kampus digital.
                 <span className="block bg-gradient-to-r from-cyan-200 via-cyan-400 to-blue-300 bg-clip-text text-transparent">Terhubung dalam satu sistem.</span>
@@ -141,7 +136,6 @@ export default function CampusCorePage() {
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-300/25 bg-cyan-400/10 text-cyan-200">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <span className="rounded-full bg-emerald-400/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-200">Siap implementasi</span>
                 </div>
                 <h3 className="mt-5 text-xl font-bold text-white">{label}</h3>
                 <p className="mt-1 text-xs font-semibold text-cyan-200">{name}</p>

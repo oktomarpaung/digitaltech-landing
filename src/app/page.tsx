@@ -40,7 +40,6 @@ type EcosystemCard = {
   subheading: string;
   description: string;
   modules: string[];
-  badge: string;
   cta: string;
   href: string;
   icon: LucideIcon;
@@ -115,7 +114,6 @@ const ecosystems: EcosystemCard[] = [
     description:
       "Empat modul inti untuk memulai digitalisasi institusi: penjaminan mutu, akademik, administrasi, dan asesmen. Modul lainnya dikembangkan secara bertahap.",
     modules: readyCampusModules.map((module) => module.name),
-    badge: "SIAP IMPLEMENTASI",
     cta: "Jelajahi Campus Core",
     href: "/campus-core",
     icon: GraduationCap,
@@ -128,7 +126,6 @@ const ecosystems: EcosystemCard[] = [
     description:
       "Platform asesmen digital untuk membantu institusi menjalankan evaluasi akademik secara lebih terstruktur, efisien, dan terdokumentasi.",
     modules: ["CBT Assess", "OSCE Assess", "Tutor Assess"],
-    badge: "SIAP IMPLEMENTASI",
     cta: "Jelajahi Assess Suite",
     href: "/assess-suite",
     icon: ClipboardCheck,
@@ -289,8 +286,8 @@ const companyHighlights = [
   ["Legal entity", "PT DigitalTech Solusi Nusantara"],
   ["Fokus", "Education Technology Company"],
   ["Ekosistem", "Campus Core dan DigitalTech Assess Suite"],
-  ["Campus Core", "4 modul inti siap implementasi"],
-  ["Assess Suite", "3 produk siap implementasi"],
+  ["Campus Core", "4 modul inti"],
+  ["Assess Suite", "3 produk asesmen"],
   ["Kontak resmi", `WhatsApp: 0813-9788-650 | Email: ${officialEmail}`],
 ];
 
@@ -350,9 +347,6 @@ function HeroMockup() {
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">DigitalTech Ecosystem</p>
             <p className="mt-1 text-base font-bold text-white sm:text-lg">2 Platform · 7 Solusi Digital</p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-300/10 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wide text-emerald-200">
-            <Check className="h-3.5 w-3.5" aria-hidden="true" /> Siap
-          </span>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {ecosystems.map((ecosystem) => {
@@ -375,7 +369,6 @@ function HeroMockup() {
                     <div key={key} className="flex min-h-11 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.045] px-2.5 py-2.5">
                       <ModuleIcon className={"h-4 w-4 flex-none " + (isCampus ? "text-cyan-300" : "text-violet-300")} aria-hidden="true" />
                       <span className="min-w-0 flex-1 text-xs font-semibold leading-5 text-slate-100">{label}</span>
-                      <Check className="h-4 w-4 flex-none text-emerald-300" aria-label="Siap implementasi" />
                     </div>
                   ))}
                 </div>
@@ -546,7 +539,7 @@ export default function Home() {
           <motion.div initial="hidden" animate="visible" transition={{ duration: 0.65, ease: "easeOut" }} variants={fadeUp}>
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-cyan-200 bg-white px-4 py-2 text-xs font-black uppercase tracking-wide text-cyan-700 shadow-sm">
               <Sparkles className="h-4 w-4" />
-              Campus Core + Assess Suite · Siap Implementasi
+              Campus Core + Assess Suite
             </div>
 
             <p className="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-slate-500">PT DigitalTech Solusi Nusantara</p>
@@ -619,9 +612,6 @@ export default function Home() {
                     <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${ecosystem.accent} text-white shadow-lg shadow-cyan-100`}>
                       <Icon className="h-7 w-7" />
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-black tracking-wide text-emerald-800">
-                      <Check className="h-3.5 w-3.5" aria-hidden="true" /> {ecosystem.badge}
-                    </span>
                   </div>
                   <h2 className="mt-7 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">{ecosystem.name}</h2>
                   <p className="mt-2 text-sm font-black uppercase tracking-[0.16em] text-slate-500">{ecosystem.subheading}</p>
@@ -636,7 +626,6 @@ export default function Home() {
                         <div key={key} className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
                           <div className="flex items-center justify-between gap-2">
                             <ModuleIcon className={"h-5 w-5 " + (ecosystem.id === "campus-core" ? "text-cyan-700" : "text-violet-700")} aria-hidden="true" />
-                            <Check className="h-4 w-4 text-emerald-600" aria-label="Siap implementasi" />
                           </div>
                           <p className="mt-2 font-bold text-slate-950">{label}</p>
                           <p className="mt-1 text-xs leading-5 text-slate-600">{detail}</p>

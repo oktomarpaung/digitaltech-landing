@@ -96,11 +96,8 @@ export default function AssessSuitePage() {
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_80%_20%,rgba(6,182,212,0.14),transparent_30%)]" />
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:px-8 lg:py-24">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold tracking-wide text-emerald-800">
-                <Check className="h-4 w-4" aria-hidden="true" />
-                SIAP IMPLEMENTASI
-              </span>
-              <p className="mt-7 text-sm font-semibold uppercase tracking-[0.18em] text-cyan-700">DigitalTech Assess Suite</p>
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-700">DigitalTech Assess Suite</p>
+              <p className="mt-2 text-sm font-medium text-slate-600">Digital Assessment Platform</p>
               <h1 className="mt-3 text-4xl font-semibold leading-[1.08] text-slate-950 sm:text-5xl lg:text-6xl">
                 Asesmen Digital yang Terstruktur, Terukur, dan Terdokumentasi
               </h1>
@@ -141,7 +138,7 @@ export default function AssessSuitePage() {
                   />
                 </div>
                 <div className="grid grid-cols-3 gap-2 px-1 pb-1 pt-3">
-                  {["AI-assisted Import", "Real-time Monitoring", "Analytics Ready"].map((item) => (
+                  {["AI-assisted Import", "Real-time Monitoring", "Assessment Analytics"].map((item) => (
                     <span key={item} className="rounded-lg bg-slate-50 px-2 py-2 text-center text-[10px] font-semibold text-slate-600">
                       {item}
                     </span>
@@ -156,7 +153,7 @@ export default function AssessSuitePage() {
           <ProductSectionHeading
             eyebrow="Tiga Produk Asesmen"
             title="Assess Suite untuk Beragam Workflow Akademik"
-            description="Setiap produk memiliki workflow khusus, tetapi tetap membawa prinsip yang sama: mudah dipantau, terdokumentasi, dan siap digunakan oleh institusi."
+            description="Setiap produk memiliki workflow khusus, tetapi tetap membawa prinsip yang sama: mudah dipantau dan terdokumentasi sesuai kebutuhan institusi."
           />
           <div className="mx-auto mt-10 grid max-w-7xl gap-6 lg:grid-cols-3">
             {products.map(({ name, label, copy, image, alt, demo, icon: Icon, features }) => (
@@ -307,7 +304,7 @@ export default function AssessSuitePage() {
           <div className="mx-auto max-w-6xl rounded-3xl bg-slate-950 px-6 py-12 text-white shadow-2xl shadow-slate-300 sm:px-10 lg:px-14">
             <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Assess Suite — Siap Implementasi</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Assess Suite</p>
                 <h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">Siapkan Asesmen Digital Institusi Anda</h2>
                 <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-300">
                   Diskusikan kombinasi CBT Assess, OSCE Assess, dan Tutor Assess serta skema implementasi yang sesuai.

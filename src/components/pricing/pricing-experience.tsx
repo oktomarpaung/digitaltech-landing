@@ -209,8 +209,8 @@ export function PricingExperience({ initialProduct = "campus" }: { initialProduc
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
               Langganan fleksibel, harga berdasarkan skala institusi, dan pilihan modul sesuai kebutuhan. Tidak perlu membeli seluruh ekosistem sekaligus.
             </p>
-            <p className="mx-auto mt-5 max-w-2xl rounded-xl border border-amber-300/25 bg-amber-300/5 px-4 py-2 text-xs leading-5 text-amber-200">
-              Preview skenario komersial — empat modul Campus Core diasumsikan siap. Tarif merupakan estimasi rancangan, bukan penawaran resmi atau konfirmasi go-live.
+            <p className="mx-auto mt-4 max-w-2xl text-xs leading-5 text-slate-400">
+              Tarif estimasi; penawaran resmi mengikuti kebutuhan institusi.
             </p>
           </div>
 
