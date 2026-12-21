@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
 import { BrandLogo, WhatsAppIcon } from "@/components/brand";
+import { campusTiers, assessTiers, priceLabel } from "@/lib/pricing-preview";
 import { campusCoreScenarioModules, campusCoreScenarioNotice, readyCampusModules, roadmapCampusModules } from "@/lib/campus-core-marketing-preview";
 import {
   ArrowRight,
@@ -84,6 +85,7 @@ const navItems: NavItem[] = [
   { label: "Produk", href: "#produk" },
   { label: "Campus Core", href: "#campus-core" },
   { label: "Assess Suite", href: "#assess-suite" },
+  { label: "Harga", href: "/pricing" },
   { label: "Insights", href: "/suara-kampus" },
   { label: "Tentang Kami", href: "#tentang" },
 ];
@@ -92,6 +94,7 @@ const mobileQuickNavItems: NavItem[] = [
   { label: "Produk", href: "#produk" },
   { label: "Campus", href: "#campus-core" },
   { label: "Assess", href: "#assess-suite" },
+  { label: "Harga", href: "/pricing" },
   { label: "Insights", href: "/suara-kampus" },
 ];
 
@@ -509,12 +512,12 @@ export default function Home() {
   };
 
   return (
-    <main id="home" className="min-h-screen overflow-hidden bg-slate-50 pt-[128px] text-slate-950 lg:pt-0">
-      <header className="fixed left-0 right-0 top-0 z-[60] border-b border-slate-200/70 bg-white/90 backdrop-blur-xl lg:sticky lg:left-auto lg:right-auto lg:z-50">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-6 lg:px-8">
+    <main id="home" className="min-h-screen overflow-hidden bg-slate-50 pt-[128px] text-slate-950 xl:pt-0">
+      <header className="fixed left-0 right-0 top-0 z-[60] border-b border-slate-200/70 bg-white/90 backdrop-blur-xl xl:sticky xl:left-auto xl:right-auto xl:z-50">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-6 xl:px-8">
           <BrandLogo href="#home" priority />
 
-          <div className="hidden items-center gap-7 lg:flex">
+          <div className="hidden items-center gap-4 xl:flex 2xl:gap-7">
             {navItems.map((item) => (
               <a
                 key={item.href}
@@ -526,22 +529,22 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-2 xl:flex">
             <a
               href={campusCoreLoginUrl}
-              className="rounded-lg px-5 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100"
+              className="rounded-lg px-3 py-3 text-sm font-bold 2xl:px-5 text-slate-700 transition hover:bg-slate-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100"
             >
               Login
             </a>
             <a
               href="/suara-kampus"
-              className="rounded-lg border border-cyan-200 bg-cyan-50 px-5 py-3 text-sm font-bold text-cyan-800 shadow-sm transition hover:bg-cyan-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100"
+              className="rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-3 text-sm font-bold 2xl:px-5 text-cyan-800 shadow-sm transition hover:bg-cyan-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100"
             >
               Suara Kampus 2026
             </a>
             <a
               href="#demo"
-              className="rounded-lg bg-[#0F172A] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-slate-300/70 transition hover:bg-cyan-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100"
+              className="rounded-lg bg-[#0F172A] px-3 py-3 text-sm font-bold 2xl:px-5 text-white shadow-lg shadow-slate-300/70 transition hover:bg-cyan-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100"
             >
               Jadwalkan Demo
             </a>
@@ -552,20 +555,20 @@ export default function Home() {
             aria-label={isMenuOpen ? "Tutup menu" : "Buka menu"}
             aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen((current) => !current)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-950 shadow-sm transition hover:border-cyan-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-950 shadow-sm transition hover:border-cyan-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100 xl:hidden"
           >
             {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </nav>
 
-        <nav className="border-t border-slate-200/70 bg-white/90 backdrop-blur-xl lg:hidden" aria-label="Navigasi cepat mobile">
-          <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-5 py-1.5 sm:px-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <nav className="border-t border-slate-200/70 bg-white/90 backdrop-blur-xl xl:hidden" aria-label="Navigasi cepat mobile">
+          <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-3 py-1.5 sm:px-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {mobileQuickNavItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsMenuOpen(false)}
-                className="flex h-8 min-w-[72px] flex-1 items-center justify-center rounded-full px-3 text-xs font-medium text-slate-600 transition hover:bg-cyan-50 hover:text-cyan-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100"
+                className="flex h-8 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full px-1 text-[11px] font-medium sm:px-2 sm:text-xs text-slate-600 transition hover:bg-cyan-50 hover:text-cyan-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-100"
               >
                 {item.label}
               </a>
@@ -578,7 +581,7 @@ export default function Home() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="relative z-[80] mx-5 mb-4 rounded-xl border border-slate-200 bg-white p-3 shadow-xl shadow-slate-200/80 lg:hidden"
+            className="relative z-[80] mx-5 mb-4 rounded-xl border border-slate-200 bg-white p-3 shadow-xl shadow-slate-200/80 xl:hidden"
           >
             {[...navItems, { label: "Login", href: campusCoreLoginUrl }, { label: "Jadwalkan Demo", href: "#demo" }].map((item) => (
               <a
@@ -649,7 +652,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="produk" className="scroll-mt-36 bg-white px-5 py-20 sm:px-6 lg:scroll-mt-24 lg:px-8">
+      <section id="produk" className="scroll-mt-36 bg-white px-5 py-20 sm:px-6 xl:scroll-mt-24 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <SectionHeader
             eyebrow="Produk DigitalTech"
@@ -740,6 +743,38 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="harga" className="scroll-mt-36 bg-[#07101e] px-5 py-16 text-white sm:px-6 lg:px-8 xl:scroll-mt-24">
+        <div className="relative isolate mx-auto grid max-w-7xl gap-7 overflow-hidden rounded-[2rem] border border-cyan-500/30 bg-gradient-to-br from-[#0c273c] via-[#102039] to-[#0e182a] p-6 shadow-2xl sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-60" style={{ backgroundImage: "radial-gradient(circle at 5% 0%,rgba(34,211,238,.25),transparent 44%),radial-gradient(circle at 100% 100%,rgba(37,99,235,.28),transparent 46%)" }} />
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">Paket Berlangganan</p>
+            <h2 className="mt-3 text-3xl font-black leading-tight tracking-tight sm:text-4xl">Pilih solusi sesuai kebutuhan dan skala kampus.</h2>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">Harga bulanan yang transparan dan kalkulator interaktif untuk Campus Core maupun DigitalTech Assess Suite. Bayar tahunan, gunakan 12 bulan dengan pembayaran 11 bulan.</p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <a href="/pricing" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-300 px-5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:bg-cyan-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-200">Lihat Paket & Kalkulator Harga <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+              <a href="#demo" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-500 px-5 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-200">Jadwalkan Demo</a>
+            </div>
+            <p className="mt-4 text-xs leading-5 text-slate-400">Tarif dalam skenario preview, belum merupakan penawaran resmi.</p>
+          </div>
+          <div className="grid gap-3">
+            <div className="rounded-2xl border border-cyan-400/40 bg-[#0b1a2d]/90 p-5">
+              <p className="text-sm font-semibold text-cyan-200">Campus Integrated</p>
+              <p className="mt-2 text-xs text-slate-300">SPMI · SIAKAD · E-Office · Assessment</p>
+              <p className="mt-4 text-xs text-slate-400">Mulai dari</p>
+              <p className="mt-1 text-2xl font-extrabold tracking-tight text-white tabular-nums sm:text-3xl">{priceLabel(campusTiers[0].integrated,"monthly")} <span className="text-sm font-medium text-slate-300">/ bulan</span></p>
+              <p className="mt-1 text-xs text-slate-400">1–500 mahasiswa aktif</p>
+            </div>
+            <div className="rounded-2xl border border-slate-600/70 bg-[#0b1a2d]/90 p-5">
+              <p className="text-sm font-semibold text-cyan-200">Medical Assessment Suite</p>
+              <p className="mt-2 text-xs text-slate-300">CBT · OSCE · Tutor Assess</p>
+              <p className="mt-4 text-xs text-slate-400">Mulai dari</p>
+              <p className="mt-1 text-2xl font-extrabold tracking-tight text-white tabular-nums sm:text-3xl">{priceLabel(assessTiers[0].suite,"monthly")} <span className="text-sm font-medium text-slate-300">/ bulan</span></p>
+              <p className="mt-1 text-xs text-slate-400">1–500 peserta aktif</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="border-y border-slate-200 bg-slate-50 px-5 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <SectionHeader
@@ -805,7 +840,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="suara-kampus" className="scroll-mt-36 border-y border-slate-200 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 px-5 py-20 text-white sm:px-6 lg:scroll-mt-24 lg:px-8">
+      <section id="suara-kampus" className="scroll-mt-36 border-y border-slate-200 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 px-5 py-20 text-white sm:px-6 xl:scroll-mt-24 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
           <motion.div
             initial="hidden"
@@ -876,7 +911,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="assess-suite" className="scroll-mt-36 bg-white px-5 py-20 sm:px-6 lg:scroll-mt-24 lg:px-8">
+      <section id="assess-suite" className="scroll-mt-36 bg-white px-5 py-20 sm:px-6 xl:scroll-mt-24 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <SectionHeader
             eyebrow="Assess Suite — Available Now"
@@ -940,7 +975,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="fitur" className="scroll-mt-36 border-y border-slate-200 bg-slate-50 px-5 py-20 sm:px-6 lg:scroll-mt-24 lg:px-8">
+      <section id="fitur" className="scroll-mt-36 border-y border-slate-200 bg-slate-50 px-5 py-20 sm:px-6 xl:scroll-mt-24 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <SectionHeader
             eyebrow="Platform Principles"
@@ -1004,7 +1039,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="tentang" className="scroll-mt-36 lg:scroll-mt-24 border-y border-slate-200 bg-slate-50 px-5 py-20 sm:px-6 lg:px-8">
+      <section id="tentang" className="scroll-mt-36 xl:scroll-mt-24 border-y border-slate-200 bg-slate-50 px-5 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
           <motion.div
             initial="hidden"
@@ -1051,7 +1086,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="demo" className="scroll-mt-36 lg:scroll-mt-24 bg-white px-5 py-20 pb-28 sm:px-6 sm:pb-24 lg:px-8">
+      <section id="demo" className="scroll-mt-36 xl:scroll-mt-24 bg-white px-5 py-20 pb-28 sm:px-6 sm:pb-24 lg:px-8">
         <motion.div
           initial="hidden"
           whileInView="visible"

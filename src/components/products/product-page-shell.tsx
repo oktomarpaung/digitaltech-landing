@@ -3,13 +3,14 @@ import { ArrowRight, Mail, MessageCircle } from "lucide-react";
 import { BrandLogo } from "@/components/brand";
 
 const navigation = [
-  { label: "Beranda", href: "/" },
-  { label: "Campus Core", href: "/campus-core" },
-  { label: "Assess Suite", href: "/assess-suite" },
-  { label: "Suara Kampus", href: "/suara-kampus" },
+  { label: "Beranda", mobileLabel: "Beranda", href: "/" },
+  { label: "Campus Core", mobileLabel: "Campus", href: "/campus-core" },
+  { label: "Assess Suite", mobileLabel: "Assess", href: "/assess-suite" },
+  { label: "Harga", mobileLabel: "Harga", href: "/pricing" },
+  { label: "Suara Kampus", mobileLabel: "Insights", href: "/suara-kampus" },
 ] as const;
 
-type ProductPage = "campus-core" | "assess-suite";
+type ProductPage = "campus-core" | "assess-suite" | "pricing";
 
 export function ProductPageHeader({ current }: { current: ProductPage }) {
   return (
@@ -26,7 +27,7 @@ export function ProductPageHeader({ current }: { current: ProductPage }) {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 ${
+                className={`whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors xl:px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 ${
                   isActive
                     ? "bg-cyan-50 text-cyan-800"
                     : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
@@ -52,7 +53,7 @@ export function ProductPageHeader({ current }: { current: ProductPage }) {
         className="overflow-x-auto border-t border-slate-100 px-3 py-2 lg:hidden"
         aria-label="Navigasi produk mobile"
       >
-        <div className="mx-auto flex w-max min-w-full items-center justify-center gap-1">
+        <div className="mx-auto grid max-w-2xl grid-cols-5 items-center gap-1">
           {navigation.map((item) => {
             const isActive = item.href === `/${current}`;
 
@@ -61,11 +62,11 @@ export function ProductPageHeader({ current }: { current: ProductPage }) {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                className={`whitespace-nowrap rounded-full px-1 py-1.5 text-center text-[11px] font-medium transition-colors sm:px-3 sm:text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                   isActive ? "bg-cyan-50 text-cyan-800" : "text-slate-600 hover:bg-slate-50"
                 }`}
               >
-                {item.label}
+                {item.mobileLabel}
               </Link>
             );
           })}
@@ -95,6 +96,9 @@ export function ProductPageFooter() {
             </Link>
             <Link className="hover:text-cyan-700" href="/assess-suite">
               Assess Suite
+            </Link>
+            <Link className="hover:text-cyan-700" href="/pricing">
+              Harga & Paket
             </Link>
             <Link className="hover:text-cyan-700" href="/suara-kampus">
               Suara Kampus 2026
